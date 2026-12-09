@@ -1446,7 +1446,6 @@ GameObject:
   - component: {fileID: 587311567}
   - component: {fileID: 587311569}
   - component: {fileID: 587311568}
-  - component: {fileID: 587311570}
   m_Layer: 5
   m_Name: MainMenu
   m_TagString: Untagged
@@ -1517,22 +1516,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 587311566}
   m_CullTransparentMesh: 1
---- !u!114 &587311570
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 587311566}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d3c90dff3ecf9e940bb29297918aaa4a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
-  settingPopup: {fileID: 1272366333}
-  musicPopup: {fileID: 1611238581}
-  graphicPopup: {fileID: 1233526125}
-  creditPopup: {fileID: 2100794420}
 --- !u!1 &652194191
 GameObject:
   m_ObjectHideFlags: 0
