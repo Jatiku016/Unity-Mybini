@@ -9,6 +9,9 @@ EditorBuildSettings:
     path: Assets/menu.unity
     guid: 67b2e265cf628ab43b87be3bed941d73
   - enabled: 1
+    path: Assets/LoadingScene.unity
+    guid: c240be87989a15040bc19a210aad2a73
+  - enabled: 1
     path: Assets/mybini.unity
     guid: bc7b9f2a486ca0746bddf55c9cbe6eb8
   m_configObjects:

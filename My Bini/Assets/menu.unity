@@ -4601,7 +4601,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cc118db85aef0fc49b2ca52a30b6c582, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
-  gameplaySceneName: mybini
+  gameplaySceneName: LoadingScene
 --- !u!1 &1683984763
 GameObject:
   m_ObjectHideFlags: 0
