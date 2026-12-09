@@ -241,7 +241,7 @@ GameObject:
   - component: {fileID: 105318716}
   - component: {fileID: 105318717}
   m_Layer: 5
-  m_Name: SFX
+  m_Name: SFXSlider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -334,7 +334,7 @@ GameObject:
   - component: {fileID: 146855644}
   - component: {fileID: 146855647}
   m_Layer: 5
-  m_Name: high
+  m_Name: highButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -378,7 +378,7 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 2
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
@@ -388,10 +388,10 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 0}
-    m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 0}
-    m_DisabledSprite: {fileID: 0}
+    m_HighlightedSprite: {fileID: 21300000, guid: c5bf5226cfb05764891aab172aa21d43, type: 3}
+    m_PressedSprite: {fileID: 21300000, guid: c5bf5226cfb05764891aab172aa21d43, type: 3}
+    m_SelectedSprite: {fileID: 21300000, guid: 08ba801172807c448857f32797386fed, type: 3}
+    m_DisabledSprite: {fileID: 21300000, guid: 08ba801172807c448857f32797386fed, type: 3}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
     m_HighlightedTrigger: Highlighted
@@ -423,7 +423,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 2033001784014868737, guid: 08ba801172807c448857f32797386fed, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 08ba801172807c448857f32797386fed, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -471,7 +471,7 @@ GameObject:
   - component: {fileID: 242853454}
   - component: {fileID: 242853453}
   m_Layer: 5
-  m_Name: my bini
+  m_Name: Element2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -698,7 +698,7 @@ GameObject:
   - component: {fileID: 274615474}
   - component: {fileID: 274615477}
   m_Layer: 5
-  m_Name: back
+  m_Name: backButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -742,7 +742,7 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 2
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
@@ -752,10 +752,10 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 0}
-    m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 0}
-    m_DisabledSprite: {fileID: 0}
+    m_HighlightedSprite: {fileID: 21300000, guid: 9401625817a935445b10868d0bda7e06, type: 3}
+    m_PressedSprite: {fileID: 21300000, guid: 9401625817a935445b10868d0bda7e06, type: 3}
+    m_SelectedSprite: {fileID: 21300000, guid: 91c6e5ec02e5ae349a19fa70e49c35b8, type: 3}
+    m_DisabledSprite: {fileID: 21300000, guid: 91c6e5ec02e5ae349a19fa70e49c35b8, type: 3}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
     m_HighlightedTrigger: Highlighted
@@ -767,9 +767,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 587311570}
-        m_TargetAssemblyTypeName: MenuManager, Assembly-CSharp
-        m_MethodName: CloseAllPopups
+      - m_Target: {fileID: 1272366337}
+        m_TargetAssemblyTypeName: PopupAnimation, Assembly-CSharp
+        m_MethodName: Close
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -799,7 +799,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -4571828015118065507, guid: 91c6e5ec02e5ae349a19fa70e49c35b8, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 91c6e5ec02e5ae349a19fa70e49c35b8, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1020,7 +1020,7 @@ GameObject:
   - component: {fileID: 515850154}
   - component: {fileID: 515850157}
   m_Layer: 5
-  m_Name: medium
+  m_Name: mediumButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1064,7 +1064,7 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 2
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
@@ -1074,10 +1074,10 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 0}
-    m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 0}
-    m_DisabledSprite: {fileID: 0}
+    m_HighlightedSprite: {fileID: 21300000, guid: 8ba80e85757432240b7cc61630c2e5ad, type: 3}
+    m_PressedSprite: {fileID: 21300000, guid: 8ba80e85757432240b7cc61630c2e5ad, type: 3}
+    m_SelectedSprite: {fileID: 21300000, guid: 23f9c4f9f9bcf7841b4fc0caf74ea1f0, type: 3}
+    m_DisabledSprite: {fileID: 21300000, guid: 23f9c4f9f9bcf7841b4fc0caf74ea1f0, type: 3}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
     m_HighlightedTrigger: Highlighted
@@ -1109,7 +1109,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -6397037617656003751, guid: 23f9c4f9f9bcf7841b4fc0caf74ea1f0, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 23f9c4f9f9bcf7841b4fc0caf74ea1f0, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1159,7 +1159,7 @@ GameObject:
   - component: {fileID: 524431307}
   - component: {fileID: 524431310}
   m_Layer: 5
-  m_Name: Continue
+  m_Name: ContinueButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1203,7 +1203,7 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 2
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
@@ -1213,10 +1213,10 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 0}
-    m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 0}
-    m_DisabledSprite: {fileID: 0}
+    m_HighlightedSprite: {fileID: 21300000, guid: ed04fa6098d1c634caaf9e7b47aa2111, type: 3}
+    m_PressedSprite: {fileID: 21300000, guid: ed04fa6098d1c634caaf9e7b47aa2111, type: 3}
+    m_SelectedSprite: {fileID: 21300000, guid: dd559c4f30241584fb06e9f80895da39, type: 3}
+    m_DisabledSprite: {fileID: 21300000, guid: dd559c4f30241584fb06e9f80895da39, type: 3}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
     m_HighlightedTrigger: Highlighted
@@ -1248,7 +1248,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -7459446148092876325, guid: dd559c4f30241584fb06e9f80895da39, type: 3}
+  m_Sprite: {fileID: 21300000, guid: dd559c4f30241584fb06e9f80895da39, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1278,9 +1278,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6211ef8f3bef8ea4f95de2550d2eb585, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CustomButton
-  hoverScale: 1.08
+  hoverScale: 1
   clickScale: 0.94
-  animationSpeed: 12
+  animationSpeed: 10
   buttonImage: {fileID: 0}
   normalColor: {r: 1, g: 1, b: 1, a: 1}
   hoverColor: {r: 1, g: 0.65, b: 0.85, a: 1}
@@ -1298,7 +1298,7 @@ GameObject:
   - component: {fileID: 540265978}
   - component: {fileID: 540265981}
   m_Layer: 5
-  m_Name: music
+  m_Name: musicButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1342,7 +1342,7 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 2
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
@@ -1352,10 +1352,10 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 0}
-    m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 0}
-    m_DisabledSprite: {fileID: 0}
+    m_HighlightedSprite: {fileID: 21300000, guid: 2f07e8dd34a384542ba695528c199792, type: 3}
+    m_PressedSprite: {fileID: 21300000, guid: 2f07e8dd34a384542ba695528c199792, type: 3}
+    m_SelectedSprite: {fileID: 21300000, guid: 64112bb39fc90c146bf0097ecd7c4f7d, type: 3}
+    m_DisabledSprite: {fileID: 21300000, guid: 64112bb39fc90c146bf0097ecd7c4f7d, type: 3}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
     m_HighlightedTrigger: Highlighted
@@ -1367,9 +1367,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 587311570}
-        m_TargetAssemblyTypeName: MenuManager, Assembly-CSharp
-        m_MethodName: OpenMusic
+      - m_Target: {fileID: 1611238585}
+        m_TargetAssemblyTypeName: PopupAnimation, Assembly-CSharp
+        m_MethodName: Open
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1399,7 +1399,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 7496832947168355776, guid: 64112bb39fc90c146bf0097ecd7c4f7d, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 64112bb39fc90c146bf0097ecd7c4f7d, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1547,7 +1547,7 @@ GameObject:
   - component: {fileID: 652194193}
   - component: {fileID: 652194196}
   m_Layer: 5
-  m_Name: credit
+  m_Name: creditButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1591,7 +1591,7 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 2
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
@@ -1601,10 +1601,10 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 0}
-    m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 0}
-    m_DisabledSprite: {fileID: 0}
+    m_HighlightedSprite: {fileID: 21300000, guid: 1bedb67cd5f5b3747906d7706730a970, type: 3}
+    m_PressedSprite: {fileID: 21300000, guid: 1bedb67cd5f5b3747906d7706730a970, type: 3}
+    m_SelectedSprite: {fileID: 21300000, guid: 47520933226f3d942979704c205e1bc3, type: 3}
+    m_DisabledSprite: {fileID: 21300000, guid: 47520933226f3d942979704c205e1bc3, type: 3}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
     m_HighlightedTrigger: Highlighted
@@ -1616,9 +1616,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 587311570}
-        m_TargetAssemblyTypeName: MenuManager, Assembly-CSharp
-        m_MethodName: OpenCredit
+      - m_Target: {fileID: 2100794424}
+        m_TargetAssemblyTypeName: PopupAnimation, Assembly-CSharp
+        m_MethodName: Open
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1648,7 +1648,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 5529022320273088708, guid: 47520933226f3d942979704c205e1bc3, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 47520933226f3d942979704c205e1bc3, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1695,7 +1695,7 @@ GameObject:
   - component: {fileID: 943274608}
   - component: {fileID: 943274609}
   m_Layer: 5
-  m_Name: Narator
+  m_Name: NaratorSlider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2026,7 +2026,7 @@ GameObject:
   - component: {fileID: 1199469699}
   - component: {fileID: 1199469702}
   m_Layer: 5
-  m_Name: back
+  m_Name: backButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2070,7 +2070,7 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 2
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
@@ -2080,10 +2080,10 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 0}
-    m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 0}
-    m_DisabledSprite: {fileID: 0}
+    m_HighlightedSprite: {fileID: 21300000, guid: d35d7681f93a89146acc13009c37dc71, type: 3}
+    m_PressedSprite: {fileID: 21300000, guid: d35d7681f93a89146acc13009c37dc71, type: 3}
+    m_SelectedSprite: {fileID: 21300000, guid: 2200225444caa824c9b720534ddee75c, type: 3}
+    m_DisabledSprite: {fileID: 21300000, guid: 2200225444caa824c9b720534ddee75c, type: 3}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
     m_HighlightedTrigger: Highlighted
@@ -2095,9 +2095,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 587311570}
-        m_TargetAssemblyTypeName: MenuManager, Assembly-CSharp
-        m_MethodName: BackToSetting
+      - m_Target: {fileID: 1611238585}
+        m_TargetAssemblyTypeName: PopupAnimation, Assembly-CSharp
+        m_MethodName: Close
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -2127,7 +2127,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -4571828015118065507, guid: 2200225444caa824c9b720534ddee75c, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 2200225444caa824c9b720534ddee75c, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2175,8 +2175,9 @@ GameObject:
   - component: {fileID: 1233526128}
   - component: {fileID: 1233526127}
   - component: {fileID: 1233526129}
+  - component: {fileID: 1233526130}
   m_Layer: 5
-  m_Name: Grafik
+  m_Name: GraphicPopUp
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2194,8 +2195,8 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 515850153}
   - {fileID: 1600685638}
+  - {fileID: 515850153}
   - {fileID: 146855643}
   - {fileID: 1993619278}
   m_Father: {fileID: 2054652681}
@@ -2255,9 +2256,46 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 04f7e5669848aaf49b38a5a6fc7235c9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PopupAnimator
-  openDuration: 0.25
-  closeDuration: 0.18
-  overshootScale: 1.08
+  animationType: 0
+  duration: 0.3
+  startScale: 0.7
+  slideDistance: 300
+  animationCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!225 &1233526130
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1233526125}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &1267146449
 GameObject:
   m_ObjectHideFlags: 0
@@ -2272,7 +2310,7 @@ GameObject:
   - component: {fileID: 1267146451}
   - component: {fileID: 1267146454}
   m_Layer: 5
-  m_Name: Setting
+  m_Name: SettingButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2316,7 +2354,7 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 2
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
@@ -2326,10 +2364,10 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 0}
-    m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 0}
-    m_DisabledSprite: {fileID: 0}
+    m_HighlightedSprite: {fileID: 21300000, guid: 7bfad1056d4e50542bdf68bee23eea49, type: 3}
+    m_PressedSprite: {fileID: 21300000, guid: 7bfad1056d4e50542bdf68bee23eea49, type: 3}
+    m_SelectedSprite: {fileID: 21300000, guid: d0701fb4f6865ca4cb2762b4c897d918, type: 3}
+    m_DisabledSprite: {fileID: 21300000, guid: d0701fb4f6865ca4cb2762b4c897d918, type: 3}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
     m_HighlightedTrigger: Highlighted
@@ -2341,9 +2379,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 587311570}
-        m_TargetAssemblyTypeName: MenuManager, Assembly-CSharp
-        m_MethodName: OpenSetting
+      - m_Target: {fileID: 1272366337}
+        m_TargetAssemblyTypeName: PopupAnimation, Assembly-CSharp
+        m_MethodName: Open
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -2352,7 +2390,7 @@ MonoBehaviour:
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
-        m_CallState: 1
+        m_CallState: 2
 --- !u!114 &1267146452
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2373,7 +2411,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 6194237872147809408, guid: d0701fb4f6865ca4cb2762b4c897d918, type: 3}
+  m_Sprite: {fileID: 21300000, guid: d0701fb4f6865ca4cb2762b4c897d918, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2403,9 +2441,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6211ef8f3bef8ea4f95de2550d2eb585, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CustomButton
-  hoverScale: 1.08
+  hoverScale: 1
   clickScale: 0.94
-  animationSpeed: 12
+  animationSpeed: 10
   buttonImage: {fileID: 0}
   normalColor: {r: 1, g: 1, b: 1, a: 1}
   hoverColor: {r: 1, g: 0.65, b: 0.85, a: 1}
@@ -2421,8 +2459,9 @@ GameObject:
   - component: {fileID: 1272366336}
   - component: {fileID: 1272366335}
   - component: {fileID: 1272366337}
+  - component: {fileID: 1272366338}
   m_Layer: 5
-  m_Name: Setting
+  m_Name: SettingPopUp
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2501,9 +2540,46 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 04f7e5669848aaf49b38a5a6fc7235c9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  openDuration: 0.25
-  closeDuration: 0.18
-  overshootScale: 1.08
+  animationType: 0
+  duration: 0.3
+  startScale: 0.7
+  slideDistance: 300
+  animationCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!225 &1272366338
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1272366333}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &1280185851
 GameObject:
   m_ObjectHideFlags: 0
@@ -2518,7 +2594,7 @@ GameObject:
   - component: {fileID: 1280185853}
   - component: {fileID: 1280185856}
   m_Layer: 5
-  m_Name: New game
+  m_Name: NewgameButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2562,7 +2638,7 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 2
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
@@ -2572,10 +2648,10 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 0}
-    m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 0}
-    m_DisabledSprite: {fileID: 0}
+    m_HighlightedSprite: {fileID: 21300000, guid: efc3688036b4d444d8a0da9bea7c29a9, type: 3}
+    m_PressedSprite: {fileID: 21300000, guid: efc3688036b4d444d8a0da9bea7c29a9, type: 3}
+    m_SelectedSprite: {fileID: 21300000, guid: 13fe6f35c67e8f648a5615cd66a4c0d3, type: 3}
+    m_DisabledSprite: {fileID: 21300000, guid: 13fe6f35c67e8f648a5615cd66a4c0d3, type: 3}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
     m_HighlightedTrigger: Highlighted
@@ -2619,7 +2695,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 7519693370392439874, guid: 13fe6f35c67e8f648a5615cd66a4c0d3, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 13fe6f35c67e8f648a5615cd66a4c0d3, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2649,9 +2725,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6211ef8f3bef8ea4f95de2550d2eb585, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  hoverScale: 1.08
+  hoverScale: 1
   clickScale: 0.94
-  animationSpeed: 12
+  animationSpeed: 10
   buttonImage: {fileID: 0}
   normalColor: {r: 1, g: 1, b: 1, a: 1}
   hoverColor: {r: 1, g: 0.65, b: 0.85, a: 1}
@@ -2742,7 +2818,7 @@ GameObject:
   - component: {fileID: 1387859544}
   - component: {fileID: 1387859543}
   m_Layer: 5
-  m_Name: Narator
+  m_Name: Naratortxt
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2891,7 +2967,7 @@ GameObject:
   - component: {fileID: 1474129614}
   - component: {fileID: 1474129615}
   m_Layer: 5
-  m_Name: Music
+  m_Name: MusicSlider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3095,7 +3171,7 @@ GameObject:
   - component: {fileID: 1578023991}
   - component: {fileID: 1578023994}
   m_Layer: 5
-  m_Name: Quit
+  m_Name: QuitButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3139,7 +3215,7 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 2
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
@@ -3149,10 +3225,10 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 0}
-    m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 0}
-    m_DisabledSprite: {fileID: 0}
+    m_HighlightedSprite: {fileID: 21300000, guid: 6bc45e7ea99289847ba91ce2cf7ba4b0, type: 3}
+    m_PressedSprite: {fileID: 21300000, guid: 6bc45e7ea99289847ba91ce2cf7ba4b0, type: 3}
+    m_SelectedSprite: {fileID: 21300000, guid: 3865e84c4439ddf4eb3263dfa0b909c8, type: 3}
+    m_DisabledSprite: {fileID: 21300000, guid: 3865e84c4439ddf4eb3263dfa0b909c8, type: 3}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
     m_HighlightedTrigger: Highlighted
@@ -3184,7 +3260,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -6429469535092650969, guid: 3865e84c4439ddf4eb3263dfa0b909c8, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 3865e84c4439ddf4eb3263dfa0b909c8, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -3214,9 +3290,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6211ef8f3bef8ea4f95de2550d2eb585, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CustomButton
-  hoverScale: 1.08
+  hoverScale: 1
   clickScale: 0.94
-  animationSpeed: 12
+  animationSpeed: 10
   buttonImage: {fileID: 0}
   normalColor: {r: 1, g: 1, b: 1, a: 1}
   hoverColor: {r: 1, g: 0.65, b: 0.85, a: 1}
@@ -3270,7 +3346,7 @@ GameObject:
   - component: {fileID: 1600685639}
   - component: {fileID: 1600685642}
   m_Layer: 5
-  m_Name: low
+  m_Name: lowButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3314,7 +3390,7 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 2
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
@@ -3324,10 +3400,10 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 0}
-    m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 0}
-    m_DisabledSprite: {fileID: 0}
+    m_HighlightedSprite: {fileID: 21300000, guid: 46f8a43706996d140a2e603cf0aed70c, type: 3}
+    m_PressedSprite: {fileID: 21300000, guid: 46f8a43706996d140a2e603cf0aed70c, type: 3}
+    m_SelectedSprite: {fileID: 21300000, guid: 758cbe1189397464280f2f31f78d7e8c, type: 3}
+    m_DisabledSprite: {fileID: 21300000, guid: 758cbe1189397464280f2f31f78d7e8c, type: 3}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
     m_HighlightedTrigger: Highlighted
@@ -3359,7 +3435,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -1713105306465954045, guid: 758cbe1189397464280f2f31f78d7e8c, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 758cbe1189397464280f2f31f78d7e8c, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -3407,8 +3483,9 @@ GameObject:
   - component: {fileID: 1611238584}
   - component: {fileID: 1611238583}
   - component: {fileID: 1611238585}
+  - component: {fileID: 1611238586}
   m_Layer: 5
-  m_Name: Audio
+  m_Name: AudioPopUp
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3490,9 +3567,46 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 04f7e5669848aaf49b38a5a6fc7235c9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PopupAnimator
-  openDuration: 0.25
-  closeDuration: 0.18
-  overshootScale: 1.08
+  animationType: 0
+  duration: 0.3
+  startScale: 0.7
+  slideDistance: 300
+  animationCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!225 &1611238586
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1611238581}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &1613858460
 GameObject:
   m_ObjectHideFlags: 0
@@ -3505,7 +3619,7 @@ GameObject:
   - component: {fileID: 1613858463}
   - component: {fileID: 1613858462}
   m_Layer: 5
-  m_Name: judul
+  m_Name: Element1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3655,7 +3769,7 @@ GameObject:
   - component: {fileID: 1819500905}
   - component: {fileID: 1819500904}
   m_Layer: 5
-  m_Name: Music
+  m_Name: Musictxt
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3732,7 +3846,7 @@ GameObject:
   - component: {fileID: 1896802082}
   - component: {fileID: 1896802085}
   m_Layer: 5
-  m_Name: grafik
+  m_Name: grafikButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3776,7 +3890,7 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 2
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
@@ -3786,10 +3900,10 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 0}
-    m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 0}
-    m_DisabledSprite: {fileID: 0}
+    m_HighlightedSprite: {fileID: 21300000, guid: edaee52f986567e4ab4c2ab99c836106, type: 3}
+    m_PressedSprite: {fileID: 21300000, guid: edaee52f986567e4ab4c2ab99c836106, type: 3}
+    m_SelectedSprite: {fileID: 21300000, guid: 07f81e2113a354e4e920a478fd6e4f96, type: 3}
+    m_DisabledSprite: {fileID: 21300000, guid: 07f81e2113a354e4e920a478fd6e4f96, type: 3}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
     m_HighlightedTrigger: Highlighted
@@ -3801,9 +3915,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 587311570}
-        m_TargetAssemblyTypeName: MenuManager, Assembly-CSharp
-        m_MethodName: OpenGraphic
+      - m_Target: {fileID: 1233526129}
+        m_TargetAssemblyTypeName: PopupAnimation, Assembly-CSharp
+        m_MethodName: Open
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -3833,7 +3947,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -3040833410067393345, guid: 07f81e2113a354e4e920a478fd6e4f96, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 07f81e2113a354e4e920a478fd6e4f96, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -3994,7 +4108,7 @@ GameObject:
   - component: {fileID: 1993619279}
   - component: {fileID: 1993619282}
   m_Layer: 5
-  m_Name: backk
+  m_Name: backButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4038,7 +4152,7 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 2
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
@@ -4048,10 +4162,10 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 0}
-    m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 0}
-    m_DisabledSprite: {fileID: 0}
+    m_HighlightedSprite: {fileID: 21300000, guid: d35d7681f93a89146acc13009c37dc71, type: 3}
+    m_PressedSprite: {fileID: 21300000, guid: d35d7681f93a89146acc13009c37dc71, type: 3}
+    m_SelectedSprite: {fileID: 21300000, guid: 2200225444caa824c9b720534ddee75c, type: 3}
+    m_DisabledSprite: {fileID: 21300000, guid: 2200225444caa824c9b720534ddee75c, type: 3}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
     m_HighlightedTrigger: Highlighted
@@ -4063,9 +4177,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 587311570}
-        m_TargetAssemblyTypeName: MenuManager, Assembly-CSharp
-        m_MethodName: BackToSetting
+      - m_Target: {fileID: 1233526129}
+        m_TargetAssemblyTypeName: PopupAnimation, Assembly-CSharp
+        m_MethodName: Close
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -4095,7 +4209,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -4571828015118065507, guid: 2200225444caa824c9b720534ddee75c, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 2200225444caa824c9b720534ddee75c, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -4286,7 +4400,7 @@ GameObject:
   - component: {fileID: 2068600657}
   - component: {fileID: 2068600656}
   m_Layer: 5
-  m_Name: Sfx
+  m_Name: Sfxtxt
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4363,7 +4477,7 @@ GameObject:
   - component: {fileID: 2081325447}
   - component: {fileID: 2081325450}
   m_Layer: 5
-  m_Name: backk
+  m_Name: backButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4407,7 +4521,7 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 2
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
@@ -4417,10 +4531,10 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 0}
-    m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 0}
-    m_DisabledSprite: {fileID: 0}
+    m_HighlightedSprite: {fileID: 21300000, guid: d35d7681f93a89146acc13009c37dc71, type: 3}
+    m_PressedSprite: {fileID: 21300000, guid: d35d7681f93a89146acc13009c37dc71, type: 3}
+    m_SelectedSprite: {fileID: 21300000, guid: 2200225444caa824c9b720534ddee75c, type: 3}
+    m_DisabledSprite: {fileID: 21300000, guid: 2200225444caa824c9b720534ddee75c, type: 3}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
     m_HighlightedTrigger: Highlighted
@@ -4432,9 +4546,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 587311570}
-        m_TargetAssemblyTypeName: MenuManager, Assembly-CSharp
-        m_MethodName: BackToSetting
+      - m_Target: {fileID: 2100794424}
+        m_TargetAssemblyTypeName: PopupAnimation, Assembly-CSharp
+        m_MethodName: Close
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -4464,7 +4578,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -4571828015118065507, guid: 2200225444caa824c9b720534ddee75c, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 2200225444caa824c9b720534ddee75c, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -4512,8 +4626,9 @@ GameObject:
   - component: {fileID: 2100794423}
   - component: {fileID: 2100794422}
   - component: {fileID: 2100794424}
+  - component: {fileID: 2100794425}
   m_Layer: 5
-  m_Name: Credit
+  m_Name: CreditPopUp
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4589,9 +4704,46 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 04f7e5669848aaf49b38a5a6fc7235c9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PopupAnimator
-  openDuration: 0.25
-  closeDuration: 0.18
-  overshootScale: 1.08
+  animationType: 0
+  duration: 0.3
+  startScale: 0.7
+  slideDistance: 300
+  animationCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!225 &2100794425
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2100794420}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
