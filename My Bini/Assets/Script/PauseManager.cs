@@ -1,5 +1,6 @@
 
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class PauseManager : MonoBehaviour
 {
@@ -77,6 +78,22 @@ public class PauseManager : MonoBehaviour
             ResumeGame();
         else
             PauseGame();
+    }
+
+    public void BackToMenu()
+    {
+        // Kembalikan waktu game
+        Time.timeScale = 1f;
+
+        // Reset status pause
+        IsPaused = false;
+
+        // Kunci cursor
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+
+        // Pindah ke MainMenu
+        SceneManager.LoadScene("menu");
     }
 
     void LockCursor()
