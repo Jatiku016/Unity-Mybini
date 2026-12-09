@@ -4029,7 +4029,7 @@ MonoBehaviour:
   targetPoint: {fileID: 1966385027}
   progressSlider: {fileID: 1957537847}
   distanceText: {fileID: 1269291924}
-  showRemainingDistance: 1
+  showRemainingDistance: 0
 --- !u!4 &1616175059
 Transform:
   m_ObjectHideFlags: 0
