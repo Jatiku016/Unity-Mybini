@@ -12,8 +12,8 @@ public class MouseMovement : MonoBehaviour
  
     void Start()
     {
-      //Locking the cursor to the middle of the screen and making it invisible
-      
+      Cursor.lockState = CursorLockMode.Locked;
+    Cursor.visible = false;
     }
  
     void Update()

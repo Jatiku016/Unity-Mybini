@@ -8,7 +8,7 @@ public class FallingPole : MonoBehaviour
     public Transform polePivot;
 
     public float fallDuration = 0.7f;
-    public Vector3 fallRotation = new Vector3(0, 0, 85);
+    public float fallAngle = 90f;
 
     private bool hasFallen = false;
 
@@ -19,35 +19,59 @@ public class FallingPole : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             hasFallen = true;
+
             StartCoroutine(FallAndKill(other.gameObject));
         }
     }
 
     IEnumerator FallAndKill(GameObject player)
     {
-        Quaternion startRotation = polePivot.localRotation;
+        // Menghitung arah player dari posisi tiang
+        Vector3 direction = player.transform.position -
+                            polePivot.position;
+
+        // Mengabaikan perbedaan ketinggian
+        direction.y = 0f;
+        direction.Normalize();
+
+        // Menghitung sumbu rotasi agar tiang jatuh ke player
+        Vector3 fallAxis = Vector3.Cross(
+            Vector3.up, direction
+        ).normalized;
+
+        Quaternion startRotation = polePivot.rotation;
 
         Quaternion targetRotation =
-            startRotation * Quaternion.Euler(fallRotation);
+            Quaternion.AngleAxis(fallAngle, fallAxis)
+            * startRotation;
 
         float elapsed = 0f;
 
+        // Animasi tiang tumbang
         while (elapsed < fallDuration)
         {
             elapsed += Time.deltaTime;
 
-            float t = Mathf.Clamp01(elapsed / fallDuration);
+            float t = Mathf.Clamp01(
+                elapsed / fallDuration
+            );
 
-            polePivot.localRotation =
-                Quaternion.Slerp(startRotation, targetRotation, t);
+            polePivot.rotation = Quaternion.Slerp(
+                startRotation,
+                targetRotation,
+                t
+            );
 
             yield return null;
         }
 
-        polePivot.localRotation = targetRotation;
+        polePivot.rotation = targetRotation;
 
-        // Player terkena tiang
-        PlayerDeath death = player.GetComponent<PlayerDeath>();
+        Debug.Log("TIANG TUMBANG KE ARAH PLAYER!");
+
+        // Player mati
+        PlayerDeath death =
+            player.GetComponent<PlayerDeath>();
 
         if (death != null)
         {
