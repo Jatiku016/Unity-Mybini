@@ -4355,6 +4355,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   controller: {fileID: 1419689670}
   speed: 12
+  sprintSpeed: 20
   gravity: -19.62
   jumpHeight: 3
   groundCheck: {fileID: 814141225}
@@ -6468,6 +6469,14 @@ PrefabInstance:
     - target: {fileID: 1664147317711632850, guid: 8bb2fcfa2cfc2a049bc80e6a15b8880d, type: 3}
       propertyPath: m_Name
       value: Enviroment
+      objectReference: {fileID: 0}
+    - target: {fileID: 1664147317711632850, guid: 8bb2fcfa2cfc2a049bc80e6a15b8880d, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1664147317711632850, guid: 8bb2fcfa2cfc2a049bc80e6a15b8880d, type: 3}
+      propertyPath: m_TagString
+      value: Ground
       objectReference: {fileID: 0}
     - target: {fileID: 2041236222431372136, guid: 8bb2fcfa2cfc2a049bc80e6a15b8880d, type: 3}
       propertyPath: m_LocalScale.x
