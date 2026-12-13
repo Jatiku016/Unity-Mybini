@@ -8,22 +8,22 @@ ModelImporter:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Character texture
-    second: {fileID: 2558909542278387559, guid: 2547e5bc3e7b1a948aafe735aedae0b4, type: 3}
+    second: {fileID: 2100000, guid: 47454b749fcd75e48ae55f184ed12b59, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Face Texture
-    second: {fileID: -4610304965981905813, guid: 2547e5bc3e7b1a948aafe735aedae0b4, type: 3}
+    second: {fileID: 2100000, guid: b185026d32732c54f9f5e092db3af31e, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Material
-    second: {fileID: -6478536213147159724, guid: 2547e5bc3e7b1a948aafe735aedae0b4, type: 3}
+    second: {fileID: 2100000, guid: 47454b749fcd75e48ae55f184ed12b59, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Mouth_Texture
-    second: {fileID: 5941293039793629718, guid: 2547e5bc3e7b1a948aafe735aedae0b4, type: 3}
+    second: {fileID: 2100000, guid: b185026d32732c54f9f5e092db3af31e, type: 2}
   materials:
     materialImportMode: 1
     materialName: 2
