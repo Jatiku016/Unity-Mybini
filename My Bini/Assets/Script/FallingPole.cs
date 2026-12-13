@@ -10,6 +10,10 @@ public class FallingPole : MonoBehaviour
     public float fallDuration = 0.7f;
     public float fallAngle = 90f;
 
+    [Header("Sound Effect")]
+    public AudioSource audioSource;
+    public AudioClip fallingSFX;
+
     private bool hasFallen = false;
 
     private void OnTriggerEnter(Collider other)
@@ -26,15 +30,20 @@ public class FallingPole : MonoBehaviour
 
     IEnumerator FallAndKill(GameObject player)
     {
+        // Memainkan suara tiang tumbang
+        if (audioSource != null && fallingSFX != null)
+        {
+            audioSource.PlayOneShot(fallingSFX);
+        }
+
         // Menghitung arah player dari posisi tiang
         Vector3 direction = player.transform.position -
                             polePivot.position;
 
-        // Mengabaikan perbedaan ketinggian
         direction.y = 0f;
         direction.Normalize();
 
-        // Menghitung sumbu rotasi agar tiang jatuh ke player
+        // Menghitung sumbu rotasi
         Vector3 fallAxis = Vector3.Cross(
             Vector3.up, direction
         ).normalized;
