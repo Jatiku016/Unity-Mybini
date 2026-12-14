@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 97285e122fbdfd44aa9ffc6ca698ca5c
+guid: abb64f7bf1a90b04083b406ab0ec3768
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
@@ -7,48 +7,53 @@ ModelImporter:
   - first:
       type: UnityEngine:Texture2D
       assembly: UnityEngine.CoreModule
-      name: asphalt_track_diff_1k
-    second: {fileID: 2800000, guid: 910afef2a6d4c2b4daa9132c08e54e62, type: 3}
+      name: building-window-glass
+    second: {fileID: 2800000, guid: 8da745004d5e328438c4060c2e57e47b, type: 3}
   - first:
       type: UnityEngine:Texture2D
       assembly: UnityEngine.CoreModule
-      name: asphalt_track_nor_gl_1k
-    second: {fileID: 2800000, guid: f8d2118119f8c834191940a85205b043, type: 3}
+      name: painted_metal_shutter_diff_1k
+    second: {fileID: 2800000, guid: 8b4fd1c63cc5ed941814cdae4ba2a6be, type: 3}
   - first:
       type: UnityEngine:Texture2D
       assembly: UnityEngine.CoreModule
-      name: asphalt_track_rough_1k
-    second: {fileID: 2800000, guid: 5d095ffd915d2e74a8e1811a32313fa3, type: 3}
+      name: painted_metal_shutter_nor_gl_1k
+    second: {fileID: 2800000, guid: ca90c0545dc14bc4ca2ba99e8d1363b1, type: 3}
   - first:
       type: UnityEngine:Texture2D
       assembly: UnityEngine.CoreModule
-      name: concrete_pavement_diff_1k
-    second: {fileID: 2800000, guid: 3122ecccc9808414e9fe51085d28ef38, type: 3}
+      name: painted_metal_shutter_rough_1k
+    second: {fileID: 2800000, guid: ea47cc5cbb8452a4eaa41b6aa8258cf5, type: 3}
   - first:
       type: UnityEngine:Texture2D
       assembly: UnityEngine.CoreModule
-      name: concrete_pavement_nor_gl_1k
-    second: {fileID: 2800000, guid: 3214a30c00d48d04fae75b5f3710437c, type: 3}
+      name: rubber_tiles_diff_1k
+    second: {fileID: 2800000, guid: 880b24fd9cf81cc42b12a2d6d0945583, type: 3}
   - first:
       type: UnityEngine:Texture2D
       assembly: UnityEngine.CoreModule
-      name: concrete_pavement_rough_1k
-    second: {fileID: 2800000, guid: 3867a013ee9ff084894544ec525c8479, type: 3}
+      name: rubber_tiles_nor_gl_1k
+    second: {fileID: 2800000, guid: 4ef835ee126451b4c976940e0a7954c1, type: 3}
   - first:
       type: UnityEngine:Texture2D
       assembly: UnityEngine.CoreModule
-      name: patterned_brick_floor_02_diff_1k
-    second: {fileID: 2800000, guid: 873cc5ffa705d064496914771e66382a, type: 3}
+      name: rubber_tiles_rough_1k
+    second: {fileID: 2800000, guid: 1e67b4aa2bb44224591145bd1078e618, type: 3}
   - first:
       type: UnityEngine:Texture2D
       assembly: UnityEngine.CoreModule
-      name: patterned_brick_floor_02_nor_gl_1k
-    second: {fileID: 2800000, guid: 305da985410afe7448ae9856a09908e4, type: 3}
+      name: synthetic_wood_diff_1k
+    second: {fileID: 2800000, guid: 2d4d8fca48dc4bf48a73929db48b8051, type: 3}
   - first:
       type: UnityEngine:Texture2D
       assembly: UnityEngine.CoreModule
-      name: patterned_brick_floor_02_rough_1k
-    second: {fileID: 2800000, guid: d6a892b32f737dd48b0552553be64d35, type: 3}
+      name: synthetic_wood_nor_gl_1k
+    second: {fileID: 2800000, guid: 9a8157182e01f3946b0d43ae9b715996, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: synthetic_wood_rough_1k
+    second: {fileID: 2800000, guid: 98254b011121a234689beba223727240, type: 3}
   materials:
     materialImportMode: 2
     materialName: 0
@@ -85,7 +90,7 @@ ModelImporter:
     useSRGBMaterialColor: 1
     sortHierarchyByName: 1
     preBakeConvexCollisionMesh: 0
-    preBakeTriangleCollisionMesh: 1
+    preBakeTriangleCollisionMesh: 0
     importPhysicalCameras: 1
     importVisibility: 1
     importBlendShapes: 1
