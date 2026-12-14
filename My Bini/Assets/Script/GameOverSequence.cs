@@ -36,14 +36,11 @@ public class GameOverSequence : MonoBehaviour
         sequenceStarted = true;
         gameObject.SetActive(true);
 
-        // Unlock cursor
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
 
-        // Pause gameplay
         Time.timeScale = 0f;
 
-        // Reset visual states
         bloodstain.alpha = 0f;
         blackOverlay.alpha = 0f;
         buttonsGroup.alpha = 0f;
@@ -61,35 +58,32 @@ public class GameOverSequence : MonoBehaviour
     {
         if (!sequenceStarted) return;
 
-        // Keep cursor visible during death scene
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
     }
 
     IEnumerator GameOverRoutine()
     {
-        // 1. Bloodstain appears
+        // Blood effect
         yield return StartCoroutine(
             Fade(bloodstain, 1f, bloodFadeDuration)
         );
 
-        // 2. Fade to black
+        // Black overlay
         yield return StartCoroutine(
             Fade(blackOverlay, 1f, blackFadeDuration)
         );
 
-        // 3. Play narrator
+        // Narrator
         if (narrator != null && narrator.clip != null)
         {
             skipButton.SetActive(true);
 
-            // Reset audio before playing
             narrator.Stop();
             narrator.time = 0f;
             narrator.loop = false;
             narrator.Play();
 
-            // Wait until audio finishes or Skip is pressed
             while (narrator.isPlaying && !skipRequested)
             {
                 yield return null;
@@ -98,10 +92,9 @@ public class GameOverSequence : MonoBehaviour
             narrator.Stop();
         }
 
-        // 4. Hide Skip automatically
         skipButton.SetActive(false);
 
-        // 5. Show Respawn and Back
+        // Show buttons
         yield return StartCoroutine(ShowButtons());
     }
 
@@ -157,13 +150,29 @@ public class GameOverSequence : MonoBehaviour
         buttonsGroup.blocksRaycasts = true;
     }
 
-    public void Respawn()
+    public void ResetSequence()
     {
+        StopAllCoroutines();
+
+        if (narrator != null)
+            narrator.Stop();
+
         Time.timeScale = 1f;
 
-        SceneManager.LoadScene(
-            SceneManager.GetActiveScene().buildIndex
-        );
+        sequenceStarted = false;
+        skipRequested = false;
+        buttonsShown = false;
+
+        bloodstain.alpha = 0f;
+        blackOverlay.alpha = 0f;
+        buttonsGroup.alpha = 0f;
+
+        buttonsGroup.interactable = false;
+        buttonsGroup.blocksRaycasts = false;
+
+        skipButton.SetActive(false);
+
+        gameObject.SetActive(false);
     }
 
     public void BackToMenu()

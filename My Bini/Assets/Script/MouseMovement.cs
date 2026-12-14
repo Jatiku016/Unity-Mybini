@@ -15,7 +15,6 @@ public class MouseMovement : MonoBehaviour
     private float YRotation = 0f;
 
     private bool isCameraLocked = false;
-
     private Transform cameraTarget;
 
     void Start()
@@ -26,32 +25,27 @@ public class MouseMovement : MonoBehaviour
 
     void Update()
     {
-        // Jika kamera sedang terkunci ke obstacle
+        // Camera lock ke obstacle
         if (isCameraLocked)
         {
             RotateTowardsTarget();
             return;
         }
 
-        // Jangan gerakkan kamera saat mouse bebas
         if (Cursor.lockState != CursorLockMode.Locked)
             return;
 
-        // Input mouse
         float mouseX = Input.GetAxis("Mouse X") *
                        mouseSensitivity * Time.deltaTime;
 
         float mouseY = Input.GetAxis("Mouse Y") *
                        mouseSensitivity * Time.deltaTime;
 
-        // Rotasi vertikal
         xRotation -= mouseY;
         xRotation = Mathf.Clamp(xRotation, -90f, 90f);
 
-        // Rotasi horizontal
         YRotation += mouseX;
 
-        // Terapkan rotasi
         transform.localRotation = Quaternion.Euler(
             xRotation,
             YRotation,
@@ -59,7 +53,7 @@ public class MouseMovement : MonoBehaviour
         );
     }
 
-    // Mengunci kamera ke arah obstacle
+    // Lock kamera ke obstacle
     public void LockCamera(Transform target)
     {
         if (target == null) return;
@@ -68,7 +62,7 @@ public class MouseMovement : MonoBehaviour
         isCameraLocked = true;
     }
 
-    // Memutar kamera menuju obstacle
+    // Arahkan kamera ke obstacle
     private void RotateTowardsTarget()
     {
         if (cameraTarget == null) return;
@@ -88,7 +82,7 @@ public class MouseMovement : MonoBehaviour
         );
     }
 
-    // Mengembalikan kontrol kamera ke mouse
+    // Kembalikan kontrol kamera
     public void UnlockCamera()
     {
         isCameraLocked = false;
@@ -103,5 +97,24 @@ public class MouseMovement : MonoBehaviour
         YRotation = angles.y;
         if (YRotation > 180f)
             YRotation -= 360f;
+    }
+
+    // RESET KAMERA SETELAH RESPAWN
+    public void ResetCameraAfterRespawn()
+    {
+        // Hapus target obstacle
+        cameraTarget = null;
+
+        // Matikan camera lock
+        isCameraLocked = false;
+
+        // Reset sudut kamera
+        xRotation = 0f;
+        YRotation = 0f;
+
+        // Kembali ke arah depan player
+        transform.localRotation = Quaternion.identity;
+
+        Debug.Log("CAMERA RESET AFTER RESPAWN!");
     }
 }

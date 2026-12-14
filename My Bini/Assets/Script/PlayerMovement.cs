@@ -21,7 +21,6 @@ public class PlayerMovement : MonoBehaviour
     public LayerMask groundMask;
 
     Vector3 velocity;
-
     bool isGrounded;
     bool isSprinting;
 
@@ -41,8 +40,6 @@ public class PlayerMovement : MonoBehaviour
 
         // Sprint Check
         isSprinting = Input.GetKey(KeyCode.LeftShift);
-
-        // Determine movement speed
         float currentSpeed = isSprinting ? sprintSpeed : speed;
 
         // Movement Input
@@ -69,5 +66,11 @@ public class PlayerMovement : MonoBehaviour
         velocity.y += gravity * Time.deltaTime;
 
         controller.Move(velocity * Time.deltaTime);
+    }
+
+    // Reset Movement
+    public void ResetMovement()
+    {
+        velocity = Vector3.zero;
     }
 }
