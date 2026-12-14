@@ -8,62 +8,62 @@ ModelImporter:
       type: UnityEngine:Texture2D
       assembly: UnityEngine.CoreModule
       name: asphalt_track_diff_1k
-    second: {fileID: 2800000, guid: 988343e0675a90a40924893a007b0641, type: 3}
+    second: {fileID: 2800000, guid: 26c834acfa8302b4d905bf18631804b1, type: 3}
   - first:
       type: UnityEngine:Texture2D
       assembly: UnityEngine.CoreModule
       name: asphalt_track_nor_gl_1k
-    second: {fileID: 2800000, guid: c3532e838f4a8a1418160e5f8b852909, type: 3}
+    second: {fileID: 2800000, guid: e4b4f0d20c97d8a48a774532121e6511, type: 3}
   - first:
       type: UnityEngine:Texture2D
       assembly: UnityEngine.CoreModule
       name: asphalt_track_rough_1k
-    second: {fileID: 2800000, guid: 4f7fe507c292c1e43a921d89086efc56, type: 3}
+    second: {fileID: 2800000, guid: 44641826e1b7276459e2718f189ff597, type: 3}
   - first:
       type: UnityEngine:Texture2D
       assembly: UnityEngine.CoreModule
       name: concrete_pavement_diff_1k
-    second: {fileID: 2800000, guid: 0630c2d28ba618f40904c8f6396cb148, type: 3}
+    second: {fileID: 2800000, guid: 5e1c566e1e6ab4645aba112fb9db971d, type: 3}
   - first:
       type: UnityEngine:Texture2D
       assembly: UnityEngine.CoreModule
       name: concrete_pavement_nor_gl_1k
-    second: {fileID: 2800000, guid: 82ee5f5433562c243ac6de1c78f913b0, type: 3}
+    second: {fileID: 2800000, guid: 0ece7e000e7f01a479b1e3db4e1d0e4f, type: 3}
   - first:
       type: UnityEngine:Texture2D
       assembly: UnityEngine.CoreModule
       name: concrete_pavement_rough_1k
-    second: {fileID: 2800000, guid: 2e7d47beb5e8afc41888993a5e6115b4, type: 3}
+    second: {fileID: 2800000, guid: 7481fdfc7ac6a6642a635851add8ce70, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: grass_ground_diff_1k
+    second: {fileID: 2800000, guid: 272e6dede8a07cf4db57072971fbe5d2, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: grass_ground_nor_gl_1k
+    second: {fileID: 2800000, guid: 7f299d025a5d8b44faece1db7a9a7a34, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: grass_ground_rough_1k
+    second: {fileID: 2800000, guid: 16d25cb6b063f1840b38cd1e991f1c9f, type: 3}
   - first:
       type: UnityEngine:Texture2D
       assembly: UnityEngine.CoreModule
       name: patterned_brick_floor_02_diff_1k
-    second: {fileID: 2800000, guid: fd381a6c4eeacd84fb38c3aeff6a43c5, type: 3}
+    second: {fileID: 2800000, guid: f150276636b3232438f87fd465c88935, type: 3}
   - first:
       type: UnityEngine:Texture2D
       assembly: UnityEngine.CoreModule
       name: patterned_brick_floor_02_nor_gl_1k
-    second: {fileID: 2800000, guid: 4f9b1f06dbae97a40a457f291d85f849, type: 3}
+    second: {fileID: 2800000, guid: bf7d9d54d47a5d24c85a93414a8fec9a, type: 3}
   - first:
       type: UnityEngine:Texture2D
       assembly: UnityEngine.CoreModule
       name: patterned_brick_floor_02_rough_1k
-    second: {fileID: 2800000, guid: 3e68067836f0ef149acaaf5932224938, type: 3}
-  - first:
-      type: UnityEngine:Texture2D
-      assembly: UnityEngine.CoreModule
-      name: sparse_grass_diff_1k
-    second: {fileID: 2800000, guid: a483bd313ca4f9d49ab7264769552d91, type: 3}
-  - first:
-      type: UnityEngine:Texture2D
-      assembly: UnityEngine.CoreModule
-      name: sparse_grass_nor_gl_1k
-    second: {fileID: 2800000, guid: 0af5c09d3c9f1734dbc5e462c4abdecb, type: 3}
-  - first:
-      type: UnityEngine:Texture2D
-      assembly: UnityEngine.CoreModule
-      name: sparse_grass_rough_1k
-    second: {fileID: 2800000, guid: 039b33d06531e6046b1ef6a68e9177ae, type: 3}
+    second: {fileID: 2800000, guid: aaa52767a0dd11b4d93a088080131fa5, type: 3}
   materials:
     materialImportMode: 2
     materialName: 0
@@ -100,7 +100,7 @@ ModelImporter:
     useSRGBMaterialColor: 1
     sortHierarchyByName: 1
     preBakeConvexCollisionMesh: 0
-    preBakeTriangleCollisionMesh: 1
+    preBakeTriangleCollisionMesh: 0
     importPhysicalCameras: 1
     importVisibility: 1
     importBlendShapes: 1
