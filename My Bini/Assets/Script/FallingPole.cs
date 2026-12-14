@@ -6,7 +6,6 @@ public class FallingPole : MonoBehaviour
 {
     [Header("Pole Settings")]
     public Transform polePivot;
-
     public float fallDuration = 0.7f;
     public float fallAngle = 90f;
 
@@ -15,6 +14,15 @@ public class FallingPole : MonoBehaviour
     public AudioClip fallingSFX;
 
     private bool hasFallen = false;
+    private Quaternion originalRotation;
+
+    private void Awake()
+    {
+        if (polePivot != null)
+        {
+            originalRotation = polePivot.rotation;
+        }
+    }
 
     private void OnTriggerEnter(Collider other)
     {
@@ -23,27 +31,23 @@ public class FallingPole : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             hasFallen = true;
-
             StartCoroutine(FallAndKill(other.gameObject));
         }
     }
 
     IEnumerator FallAndKill(GameObject player)
     {
-        // Memainkan suara tiang tumbang
         if (audioSource != null && fallingSFX != null)
         {
             audioSource.PlayOneShot(fallingSFX);
         }
 
-        // Menghitung arah player dari posisi tiang
         Vector3 direction = player.transform.position -
                             polePivot.position;
 
         direction.y = 0f;
         direction.Normalize();
 
-        // Menghitung sumbu rotasi
         Vector3 fallAxis = Vector3.Cross(
             Vector3.up, direction
         ).normalized;
@@ -56,7 +60,6 @@ public class FallingPole : MonoBehaviour
 
         float elapsed = 0f;
 
-        // Animasi tiang tumbang
         while (elapsed < fallDuration)
         {
             elapsed += Time.deltaTime;
@@ -78,7 +81,6 @@ public class FallingPole : MonoBehaviour
 
         Debug.Log("TIANG TUMBANG KE ARAH PLAYER!");
 
-        // Player mati
         PlayerDeath death =
             player.GetComponent<PlayerDeath>();
 
@@ -86,5 +88,25 @@ public class FallingPole : MonoBehaviour
         {
             death.Die();
         }
+    }
+
+    // RESET OBSTACLE
+    public void ResetObstacle()
+    {
+        StopAllCoroutines();
+
+        hasFallen = false;
+
+        if (polePivot != null)
+        {
+            polePivot.rotation = originalRotation;
+        }
+
+        if (audioSource != null)
+        {
+            audioSource.Stop();
+        }
+
+        Debug.Log("FALLING POLE BERHASIL DI-RESET!");
     }
 }

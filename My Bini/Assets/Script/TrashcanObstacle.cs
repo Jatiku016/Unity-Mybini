@@ -13,9 +13,8 @@ public class TrashcanObstacle : MonoBehaviour
 
     private bool hasTriggered = false;
 
-   private void OnTriggerEnter(Collider other)
+    private void OnTriggerEnter(Collider other)
     {
-        // Hanya mendeteksi Player
         if (!other.CompareTag("Player")) return;
 
         if (hasTriggered) return;
@@ -34,25 +33,48 @@ public class TrashcanObstacle : MonoBehaviour
 
     IEnumerator Explode(PlayerDeath playerDeath)
     {
-        // Memainkan efek ledakan
         if (explosionEffect != null)
         {
             explosionEffect.Play();
         }
 
-        // Memainkan suara ledakan
         if (explosionAudio != null)
         {
             explosionAudio.Play();
         }
 
-        // Menunggu efek ledakan
         yield return new WaitForSeconds(deathDelay);
 
-        // Mematikan player
         playerDeath.Die();
 
-        // Menonaktifkan zona deteksi
         gameObject.SetActive(false);
+    }
+
+    // RESET OBSTACLE
+    public void ResetObstacle()
+    {
+        StopAllCoroutines();
+
+        hasTriggered = false;
+
+        // Aktifkan kembali tempat sampah
+        gameObject.SetActive(true);
+
+        // Reset particle effect
+        if (explosionEffect != null)
+        {
+            explosionEffect.Stop(
+                true,
+                ParticleSystemStopBehavior.StopEmittingAndClear
+            );
+        }
+
+        // Reset audio
+        if (explosionAudio != null)
+        {
+            explosionAudio.Stop();
+        }
+
+        Debug.Log("TRASHCAN BERHASIL DI-RESET!");
     }
 }

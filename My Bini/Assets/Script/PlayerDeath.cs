@@ -53,10 +53,34 @@ public class PlayerDeath : MonoBehaviour
             return;
         }
 
-        // Pindahkan player ke checkpoint
+        // 1. RESET SEMUA FALLING POLE
+        FallingPole[] poles =
+            FindObjectsByType<FallingPole>(
+                FindObjectsInactive.Include,
+                FindObjectsSortMode.None
+            );
+
+        foreach (FallingPole pole in poles)
+        {
+            pole.ResetObstacle();
+        }
+
+        // 2. RESET SEMUA TRASHCAN
+        TrashcanObstacle[] trashcans =
+            FindObjectsByType<TrashcanObstacle>(
+                FindObjectsInactive.Include,
+                FindObjectsSortMode.None
+            );
+
+        foreach (TrashcanObstacle trashcan in trashcans)
+        {
+            trashcan.ResetObstacle();
+        }
+
+        // 3. PINDAHKAN PLAYER KE CHECKPOINT
         CheckpointManager.Instance.RespawnPlayer(gameObject);
 
-        // Reset movement
+        // 4. RESET MOVEMENT
         PlayerMovement movement =
             GetComponent<PlayerMovement>();
 
@@ -66,7 +90,7 @@ public class PlayerDeath : MonoBehaviour
             movement.enabled = true;
         }
 
-        // Reset kamera
+        // 5. RESET KAMERA
         MouseMovement mouse =
             GetComponentInChildren<MouseMovement>(true);
 
@@ -76,17 +100,20 @@ public class PlayerDeath : MonoBehaviour
             mouse.enabled = true;
         }
 
-        // Reset status kematian
+        // 6. RESET STATUS KEMATIAN
         isDead = false;
 
-        // Tutup Game Over
+        // 7. TUTUP GAME OVER
         if (gameOverSequence != null)
+        {
             gameOverSequence.ResetSequence();
+        }
 
-        // Kunci cursor
+        // 8. KUNCI CURSOR
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
 
         Debug.Log("PLAYER RESPAWNED!");
+        Debug.Log("ALL OBSTACLES RESET!");
     }
 }
