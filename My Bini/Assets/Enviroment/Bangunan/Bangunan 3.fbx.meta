@@ -5,55 +5,25 @@ ModelImporter:
   internalIDToNameTable: []
   externalObjects:
   - first:
-      type: UnityEngine:Texture2D
+      type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: building-window-glass
-    second: {fileID: 2800000, guid: 8da745004d5e328438c4060c2e57e47b, type: 3}
+      name: G3_Atap2
+    second: {fileID: 2100000, guid: b0fa4123a88928542a4680865b23a9aa, type: 2}
   - first:
-      type: UnityEngine:Texture2D
+      type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: painted_metal_shutter_diff_1k
-    second: {fileID: 2800000, guid: 8b4fd1c63cc5ed941814cdae4ba2a6be, type: 3}
+      name: G3_Pintu Garasi
+    second: {fileID: 2100000, guid: e7547c4e4189cd54d989b83955d3fe49, type: 2}
   - first:
-      type: UnityEngine:Texture2D
+      type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: painted_metal_shutter_nor_gl_1k
-    second: {fileID: 2800000, guid: ca90c0545dc14bc4ca2ba99e8d1363b1, type: 3}
+      name: G3_Tembok
+    second: {fileID: 2100000, guid: 42c540df1ffd8424cb9d551e6c155a36, type: 2}
   - first:
-      type: UnityEngine:Texture2D
+      type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: painted_metal_shutter_rough_1k
-    second: {fileID: 2800000, guid: ea47cc5cbb8452a4eaa41b6aa8258cf5, type: 3}
-  - first:
-      type: UnityEngine:Texture2D
-      assembly: UnityEngine.CoreModule
-      name: rubber_tiles_diff_1k
-    second: {fileID: 2800000, guid: 880b24fd9cf81cc42b12a2d6d0945583, type: 3}
-  - first:
-      type: UnityEngine:Texture2D
-      assembly: UnityEngine.CoreModule
-      name: rubber_tiles_nor_gl_1k
-    second: {fileID: 2800000, guid: 4ef835ee126451b4c976940e0a7954c1, type: 3}
-  - first:
-      type: UnityEngine:Texture2D
-      assembly: UnityEngine.CoreModule
-      name: rubber_tiles_rough_1k
-    second: {fileID: 2800000, guid: 1e67b4aa2bb44224591145bd1078e618, type: 3}
-  - first:
-      type: UnityEngine:Texture2D
-      assembly: UnityEngine.CoreModule
-      name: synthetic_wood_diff_1k
-    second: {fileID: 2800000, guid: 2d4d8fca48dc4bf48a73929db48b8051, type: 3}
-  - first:
-      type: UnityEngine:Texture2D
-      assembly: UnityEngine.CoreModule
-      name: synthetic_wood_nor_gl_1k
-    second: {fileID: 2800000, guid: 9a8157182e01f3946b0d43ae9b715996, type: 3}
-  - first:
-      type: UnityEngine:Texture2D
-      assembly: UnityEngine.CoreModule
-      name: synthetic_wood_rough_1k
-    second: {fileID: 2800000, guid: 98254b011121a234689beba223727240, type: 3}
+      name: G3_Window
+    second: {fileID: 2100000, guid: 87b9eb9861a25c04c8b71947d976e33e, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
