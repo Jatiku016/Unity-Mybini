@@ -8,62 +8,122 @@ ModelImporter:
       type: UnityEngine:Texture2D
       assembly: UnityEngine.CoreModule
       name: asphalt_track_diff_1k
-    second: {fileID: 2800000, guid: 26c834acfa8302b4d905bf18631804b1, type: 3}
+    second: {fileID: 2800000, guid: 142249a64d690f64cbcfc0ac8cd59628, type: 3}
   - first:
       type: UnityEngine:Texture2D
       assembly: UnityEngine.CoreModule
       name: asphalt_track_nor_gl_1k
-    second: {fileID: 2800000, guid: e4b4f0d20c97d8a48a774532121e6511, type: 3}
+    second: {fileID: 2800000, guid: 036463f58e7e31f4996939a53fc9fcf8, type: 3}
   - first:
       type: UnityEngine:Texture2D
       assembly: UnityEngine.CoreModule
       name: asphalt_track_rough_1k
-    second: {fileID: 2800000, guid: 44641826e1b7276459e2718f189ff597, type: 3}
+    second: {fileID: 2800000, guid: c0e7586e1785ce24eb116cdfb3ae21f2, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: brick_pavement_03_diff_1k
+    second: {fileID: 2800000, guid: 986dd9355e91e524eaaa39ec5988950e, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: brick_pavement_03_nor_gl_1k
+    second: {fileID: 2800000, guid: 95a14042d15839644bb8df9e46377ddf, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: brick_pavement_03_rough_1k
+    second: {fileID: 2800000, guid: ba0ea2353d1c7334d8e603d08221e85c, type: 3}
   - first:
       type: UnityEngine:Texture2D
       assembly: UnityEngine.CoreModule
       name: concrete_pavement_diff_1k
-    second: {fileID: 2800000, guid: 5e1c566e1e6ab4645aba112fb9db971d, type: 3}
+    second: {fileID: 2800000, guid: 5f3b0c12b44389d4ba5ee86ca2e40cb9, type: 3}
   - first:
       type: UnityEngine:Texture2D
       assembly: UnityEngine.CoreModule
       name: concrete_pavement_nor_gl_1k
-    second: {fileID: 2800000, guid: 0ece7e000e7f01a479b1e3db4e1d0e4f, type: 3}
+    second: {fileID: 2800000, guid: de758e1461854614bb14e2dcf5421898, type: 3}
   - first:
       type: UnityEngine:Texture2D
       assembly: UnityEngine.CoreModule
       name: concrete_pavement_rough_1k
-    second: {fileID: 2800000, guid: 7481fdfc7ac6a6642a635851add8ce70, type: 3}
+    second: {fileID: 2800000, guid: 0bb896db20f58d743a3b8e59d81306f4, type: 3}
   - first:
       type: UnityEngine:Texture2D
       assembly: UnityEngine.CoreModule
       name: grass_ground_diff_1k
-    second: {fileID: 2800000, guid: 272e6dede8a07cf4db57072971fbe5d2, type: 3}
+    second: {fileID: 2800000, guid: 44079be55ec051946a8fe81b8792bbf2, type: 3}
   - first:
       type: UnityEngine:Texture2D
       assembly: UnityEngine.CoreModule
       name: grass_ground_nor_gl_1k
-    second: {fileID: 2800000, guid: 7f299d025a5d8b44faece1db7a9a7a34, type: 3}
+    second: {fileID: 2800000, guid: e2f85048f419b3246ac12fbccd44e4d0, type: 3}
   - first:
       type: UnityEngine:Texture2D
       assembly: UnityEngine.CoreModule
       name: grass_ground_rough_1k
-    second: {fileID: 2800000, guid: 16d25cb6b063f1840b38cd1e991f1c9f, type: 3}
+    second: {fileID: 2800000, guid: 282eb5aa3b052e3488a40e36ff66586f, type: 3}
   - first:
       type: UnityEngine:Texture2D
       assembly: UnityEngine.CoreModule
-      name: patterned_brick_floor_02_diff_1k
-    second: {fileID: 2800000, guid: f150276636b3232438f87fd465c88935, type: 3}
+      name: patterned_concrete_pavers_diff_1k
+    second: {fileID: 2800000, guid: f569bf3951c87524b8d85cc7912b4623, type: 3}
   - first:
       type: UnityEngine:Texture2D
       assembly: UnityEngine.CoreModule
-      name: patterned_brick_floor_02_nor_gl_1k
-    second: {fileID: 2800000, guid: bf7d9d54d47a5d24c85a93414a8fec9a, type: 3}
+      name: patterned_concrete_pavers_nor_gl_1k
+    second: {fileID: 2800000, guid: a9f81c1af2c9e0d4badc9603b8f6ccff, type: 3}
   - first:
       type: UnityEngine:Texture2D
       assembly: UnityEngine.CoreModule
-      name: patterned_brick_floor_02_rough_1k
-    second: {fileID: 2800000, guid: aaa52767a0dd11b4d93a088080131fa5, type: 3}
+      name: patterned_concrete_pavers_rough_1k
+    second: {fileID: 2800000, guid: ff54f56269a93e94eba8aefb3ea351a6, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: plastered_wall_02_diff_1k
+    second: {fileID: 2800000, guid: 1812e52634e653442ab86de7c8f5b09f, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: plastered_wall_02_nor_gl_1k
+    second: {fileID: 2800000, guid: 903ae6c3395519645bbd488d68e89ebb, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: plastered_wall_02_rough_1k
+    second: {fileID: 2800000, guid: 8b1d90c563a4fd047908178d8089f641, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: stone_tiles_03_diff_1k
+    second: {fileID: 2800000, guid: cff91aa9394605e4f8af50e41972ef51, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: stone_tiles_03_nor_gl_1k
+    second: {fileID: 2800000, guid: d1ed61d773273c24992fc6940fc0e6a5, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: stone_tiles_03_rough_1k
+    second: {fileID: 2800000, guid: 17f314207252a5844b047c08b409eab1, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: synthetic_wood_diff_1k
+    second: {fileID: 2800000, guid: 3fc54df9691308f40a85bf54a92cf2d8, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: synthetic_wood_nor_gl_1k
+    second: {fileID: 2800000, guid: d7d06bb0736710a49805d629f2d6c382, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: synthetic_wood_rough_1k
+    second: {fileID: 2800000, guid: f5b522508959c9c44b74e5b145c8d256, type: 3}
   materials:
     materialImportMode: 2
     materialName: 0
@@ -100,7 +160,7 @@ ModelImporter:
     useSRGBMaterialColor: 1
     sortHierarchyByName: 1
     preBakeConvexCollisionMesh: 0
-    preBakeTriangleCollisionMesh: 0
+    preBakeTriangleCollisionMesh: 1
     importPhysicalCameras: 1
     importVisibility: 1
     importBlendShapes: 1
