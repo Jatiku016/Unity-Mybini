@@ -10,6 +10,10 @@ public class DistanceProgress : MonoBehaviour
     public Transform startPoint;
     public Transform targetPoint;
 
+    [Header("Route Waypoints")]
+    [Tooltip("Isi titik-titik jalan secara berurutan dari awal sampai akhir.")]
+    public Transform[] intermediatePoints;
+
     [Header("UI")]
     public Slider progressSlider;
     public TMP_Text distanceText;
@@ -17,26 +21,76 @@ public class DistanceProgress : MonoBehaviour
     [Header("Settings")]
     public bool showRemainingDistance = true;
 
+    private Vector3[] pathPoints;
+    private float[] segmentLengths;
+    private float[] cumulativeDistances;
+
     private float totalDistance;
 
     void Start()
     {
+        if (!BuildRoute())
+        {
+            enabled = false;
+            return;
+        }
+
         progressSlider.minValue = 0f;
         progressSlider.maxValue = 1f;
+        progressSlider.value = 0f;
+    }
 
-        Vector3 start = startPoint.position;
-        Vector3 target = targetPoint.position;
+    bool BuildRoute()
+    {
+        if (player == null || startPoint == null ||
+            targetPoint == null || progressSlider == null)
+        {
+            Debug.LogError("Reference DistanceProgress belum lengkap!");
+            return false;
+        }
 
-        start.y = 0;
-        target.y = 0;
+        // Susun jalur: Start -> Waypoints -> Target
+        pathPoints = new Vector3[intermediatePoints.Length + 2];
 
-        totalDistance = Vector3.Distance(start, target);
+        pathPoints[0] = startPoint.position;
+
+        for (int i = 0; i < intermediatePoints.Length; i++)
+        {
+            if (intermediatePoints[i] == null)
+            {
+                Debug.LogError("Waypoint ke-" + i + " belum diisi!");
+                return false;
+            }
+
+            pathPoints[i + 1] = intermediatePoints[i].position;
+        }
+
+        pathPoints[pathPoints.Length - 1] = targetPoint.position;
+
+        segmentLengths = new float[pathPoints.Length - 1];
+        cumulativeDistances = new float[pathPoints.Length];
+
+        totalDistance = 0f;
+
+        // Hitung panjang setiap segmen jalan
+        for (int i = 0; i < segmentLengths.Length; i++)
+        {
+            segmentLengths[i] = Vector3.Distance(
+                Flatten(pathPoints[i]),
+                Flatten(pathPoints[i + 1])
+            );
+
+            totalDistance += segmentLengths[i];
+            cumulativeDistances[i + 1] = totalDistance;
+        }
 
         if (totalDistance <= 0.001f)
         {
-            Debug.LogError("Start Point dan Target Point terlalu dekat!");
-            enabled = false;
+            Debug.LogError("Total panjang jalur terlalu pendek!");
+            return false;
         }
+
+        return true;
     }
 
     void Update()
@@ -46,44 +100,63 @@ public class DistanceProgress : MonoBehaviour
 
     void UpdateProgress()
     {
-        Vector3 start = startPoint.position;
-        Vector3 target = targetPoint.position;
-        Vector3 current = player.position;
+        Vector3 current = Flatten(player.position);
 
-        // Mengabaikan ketinggian player
-        start.y = 0;
-        target.y = 0;
-        current.y = 0;
+        float closestDistance = float.MaxValue;
+        float progressDistance = 0f;
 
-        Vector3 direction = target - start;
+        // Cari segmen jalan yang paling dekat dengan player
+        for (int i = 0; i < segmentLengths.Length; i++)
+        {
+            Vector3 a = Flatten(pathPoints[i]);
+            Vector3 b = Flatten(pathPoints[i + 1]);
 
-        // Menghitung progress berdasarkan posisi player
-        float progress = Vector3.Dot(
-            current - start,
-            direction
-        ) / direction.sqrMagnitude;
+            Vector3 segment = b - a;
 
-        progress = Mathf.Clamp01(progress);
+            float t = 0f;
 
-        // Update Slider
+            if (segment.sqrMagnitude > 0.001f)
+            {
+                t = Mathf.Clamp01(
+                    Vector3.Dot(current - a, segment) /
+                    segment.sqrMagnitude
+                );
+            }
+
+            Vector3 closestPoint = a + segment * t;
+
+            float distance = (current - closestPoint).sqrMagnitude;
+
+            if (distance < closestDistance)
+            {
+                closestDistance = distance;
+
+                progressDistance =
+                    cumulativeDistances[i] +
+                    segmentLengths[i] * t;
+            }
+        }
+
+        float progress = Mathf.Clamp01(
+            progressDistance / totalDistance
+        );
+
         progressSlider.value = progress;
 
-        // Menghitung jarak
-        float remainingDistance =
-            totalDistance * (1f - progress);
+        float distanceValue = showRemainingDistance
+            ? totalDistance - progressDistance
+            : progressDistance;
 
-        float traveledDistance =
-            totalDistance * progress;
-
-        // Update teks jarak
         if (distanceText != null)
         {
-            float distance = showRemainingDistance
-                ? remainingDistance
-                : traveledDistance;
-
             distanceText.text =
-                Mathf.RoundToInt(distance) + " m";
+                Mathf.RoundToInt(distanceValue) + " m";
         }
+    }
+
+    Vector3 Flatten(Vector3 position)
+    {
+        position.y = 0f;
+        return position;
     }
 }
