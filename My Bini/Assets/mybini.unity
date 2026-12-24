@@ -7040,9 +7040,9 @@ Terrain:
   m_Enabled: 1
   serializedVersion: 6
   m_TerrainData: {fileID: 15600000, guid: 013addef06565ed40a962d76b3db735c, type: 2}
-  m_TreeDistance: 5000
-  m_TreeBillboardDistance: 50
-  m_TreeCrossFadeLength: 5
+  m_TreeDistance: 267
+  m_TreeBillboardDistance: 5
+  m_TreeCrossFadeLength: 0
   m_TreeMaximumFullLODCount: 50
   m_DetailObjectDistance: 161
   m_DetailObjectDensity: 1
@@ -7943,27 +7943,27 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: f870e1ddae4c4a447a6e1bd8382dd824, type: 3}
       propertyPath: m_LocalScale.x
-      value: 225.6
+      value: 137.9
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f870e1ddae4c4a447a6e1bd8382dd824, type: 3}
       propertyPath: m_LocalScale.y
-      value: 225.6
+      value: 137.9
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f870e1ddae4c4a447a6e1bd8382dd824, type: 3}
       propertyPath: m_LocalScale.z
-      value: 225.6
+      value: 137.9
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f870e1ddae4c4a447a6e1bd8382dd824, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -294.87
+      value: -295.78
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f870e1ddae4c4a447a6e1bd8382dd824, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.6
+      value: -0.44
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f870e1ddae4c4a447a6e1bd8382dd824, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 454.44
+      value: 455.75
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f870e1ddae4c4a447a6e1bd8382dd824, type: 3}
       propertyPath: m_LocalRotation.w
