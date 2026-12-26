@@ -7,6 +7,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: Jalan Taman
+    second: {fileID: 2100000, guid: a71b889529798d742b3a1ed6397271f6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: Tanah
     second: {fileID: 2100000, guid: 688cbeb8dec51084b8076b8e7150db44, type: 2}
   - first:
