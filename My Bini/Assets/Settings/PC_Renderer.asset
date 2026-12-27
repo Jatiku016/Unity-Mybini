@@ -118,7 +118,7 @@ MonoBehaviour:
     AfterOpaque: 1
     Source: 1
     NormalSamples: 1
-    Intensity: 1.17
+    Intensity: 0.67
     DirectLightingStrength: 0.71
     Radius: 0.66
     Samples: 1

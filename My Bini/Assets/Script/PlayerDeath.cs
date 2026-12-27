@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 public class PlayerDeath : MonoBehaviour
@@ -6,13 +5,22 @@ public class PlayerDeath : MonoBehaviour
     [Header("References")]
     public GameOverSequence gameOverSequence;
 
+    public static bool IsPlayerDead { get; private set; }
+
     private bool isDead = false;
+
+    private void Awake()
+    {
+        isDead = false;
+        IsPlayerDead = false;
+    }
 
     public void Die()
     {
         if (isDead) return;
 
         isDead = true;
+        IsPlayerDead = true;
 
         PlayerMovement movement =
             GetComponent<PlayerMovement>();
@@ -56,8 +64,7 @@ public class PlayerDeath : MonoBehaviour
         // 1. RESET SEMUA FALLING POLE
         FallingPole[] poles =
             FindObjectsByType<FallingPole>(
-                FindObjectsInactive.Include,
-                FindObjectsSortMode.None
+                FindObjectsInactive.Include
             );
 
         foreach (FallingPole pole in poles)
@@ -68,13 +75,23 @@ public class PlayerDeath : MonoBehaviour
         // 2. RESET SEMUA TRASHCAN
         TrashcanObstacle[] trashcans =
             FindObjectsByType<TrashcanObstacle>(
-                FindObjectsInactive.Include,
-                FindObjectsSortMode.None
+                FindObjectsInactive.Include
             );
 
         foreach (TrashcanObstacle trashcan in trashcans)
         {
             trashcan.ResetObstacle();
+        }
+
+        // 2b. RESET SEMUA NOCLIP TRAP
+        NoclipTrap[] noclipTraps =
+            FindObjectsByType<NoclipTrap>(
+                FindObjectsInactive.Include
+            );
+
+        foreach (NoclipTrap trap in noclipTraps)
+        {
+            trap.ResetTrap();
         }
 
         // 3. PINDAHKAN PLAYER KE CHECKPOINT
@@ -102,6 +119,7 @@ public class PlayerDeath : MonoBehaviour
 
         // 6. RESET STATUS KEMATIAN
         isDead = false;
+        IsPlayerDead = false;
 
         // 7. TUTUP GAME OVER
         if (gameOverSequence != null)
