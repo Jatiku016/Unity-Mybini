@@ -944,6 +944,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Bambang 1
       objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: 2547e5bc3e7b1a948aafe735aedae0b4, type: 3}
+      propertyPath: m_Avatar
+      value: 
+      objectReference: {fileID: 9000000, guid: 2547e5bc3e7b1a948aafe735aedae0b4, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -13222,10 +13226,10 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.86
-  m_Height: 4.8326607
+  m_Radius: 1.43
+  m_Height: 5.085222
   m_Direction: 1
-  m_Center: {x: 0, y: 1.3429451, z: 0}
+  m_Center: {x: 0, y: 1.313741, z: 0}
 --- !u!23 &1419689666
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -13292,7 +13296,7 @@ Transform:
   m_GameObject: {fileID: 1419689664}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.5, y: 0.31, z: 4.5}
+  m_LocalPosition: {x: 1.5, y: 1.04, z: 4.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
