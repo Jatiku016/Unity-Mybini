@@ -10,6 +10,12 @@ public class CheckpointMarker : MonoBehaviour
     [Header("Rotation Settings")]
     public Vector3 rotationSpeed = new Vector3(0f, 60f, 0f);
 
+    [Header("Pickup Sound")]
+    public AudioSource sfxSource;
+    public AudioClip pickupSFX;
+    [Range(0f, 1f)]
+    public float sfxVolume = 1f;
+
     [Header("Marker Settings")]
     public bool hideOnCheckpoint = true;
 
@@ -48,6 +54,13 @@ public class CheckpointMarker : MonoBehaviour
 
         isCollected = true;
 
+        // Play pickup sound
+        if (sfxSource != null && pickupSFX != null)
+        {
+            sfxSource.PlayOneShot(pickupSFX, sfxVolume);
+        }
+
+        // Hide marker
         if (hideOnCheckpoint)
         {
             gameObject.SetActive(false);

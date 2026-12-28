@@ -22,6 +22,9 @@ public class PlayerDeath : MonoBehaviour
         isDead = true;
         IsPlayerDead = true;
 
+        // Catat jumlah kematian
+        WinZoneManager.RegisterDeath();
+
         PlayerMovement movement =
             GetComponent<PlayerMovement>();
 
