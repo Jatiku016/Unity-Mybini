@@ -7608,7 +7608,6 @@ GameObject:
   - component: {fileID: 923584953}
   - component: {fileID: 923584954}
   - component: {fileID: 923584955}
-  - component: {fileID: 923584956}
   m_Layer: 0
   m_Name: DrizzleZone
   m_TagString: Untagged
@@ -7666,23 +7665,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeatherZoneTrigger
   weatherManager: {fileID: 2119231788}
   weatherType: 1
---- !u!114 &923584956
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 923584952}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 172515602e62fb746b5d573b38a5fe58, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.RenderPipelines.Core.Runtime::UnityEngine.Rendering.Volume
-  m_IsGlobal: 0
-  priority: 10
-  blendDistance: 1
-  weight: 1
-  sharedProfile: {fileID: 11400000, guid: f9c533e8d828e334c930932221f9ee43, type: 2}
 --- !u!1 &927901286
 GameObject:
   m_ObjectHideFlags: 0
