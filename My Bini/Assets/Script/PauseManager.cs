@@ -7,6 +7,9 @@ public class PauseManager : MonoBehaviour
     [Header("Pause UI")]
     public GameObject pausePanel;
 
+    [Header("Background Music")]
+    public AudioSource bgmSource;
+
     public static bool IsPaused { get; private set; }
 
     private bool isAltHeld;
@@ -17,6 +20,12 @@ public class PauseManager : MonoBehaviour
 
         IsPaused = false;
         Time.timeScale = 1f;
+
+        // Pastikan BGM berjalan saat game dimulai
+        if (bgmSource != null)
+        {
+            bgmSource.UnPause();
+        }
 
         LockCursor();
     }
@@ -58,6 +67,12 @@ public class PauseManager : MonoBehaviour
 
         Time.timeScale = 0f;
 
+        // Hentikan sementara BGM
+        if (bgmSource != null)
+        {
+            bgmSource.Pause();
+        }
+
         UnlockCursor();
     }
 
@@ -68,6 +83,12 @@ public class PauseManager : MonoBehaviour
         pausePanel.SetActive(false);
 
         Time.timeScale = 1f;
+
+        // Lanjutkan BGM dari posisi terakhir
+        if (bgmSource != null)
+        {
+            bgmSource.UnPause();
+        }
 
         LockCursor();
     }
@@ -88,7 +109,13 @@ public class PauseManager : MonoBehaviour
         // Reset status pause
         IsPaused = false;
 
-        // Kunci cursor
+        // Hentikan BGM gameplay
+        if (bgmSource != null)
+        {
+            bgmSource.Stop();
+        }
+
+        // Bebaskan cursor
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
 
