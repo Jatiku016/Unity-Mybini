@@ -23,12 +23,19 @@ public class NoclipTrap : MonoBehaviour
 
     [Header("Opsional: Matikan Cahaya Luar")]
     public Light mainDirectionalLight;
+    public GameObject backroomLights;        // Drag objek BackroomLights
 
     private bool triggered = false;
     private bool savedDirLightState = true;
     private bool dirLightChanged = false;
     private readonly List<AudioSource> pausedMainSources = new List<AudioSource>();
     private Coroutine trapRoutine;
+
+    private void Awake()
+    {
+        if (backroomLights != null)
+            backroomLights.SetActive(false);
+    }
 
     private void OnTriggerEnter(Collider other)
     {
@@ -61,7 +68,10 @@ public class NoclipTrap : MonoBehaviour
             yield return null;
         }
 
-        // 2. Opsional: matikan Directional Light saat sudah di Backroom
+        // 2. Nyalakan lampu Backroom & opsional matikan Directional Light saat sudah masuk
+        if (backroomLights != null)
+            backroomLights.SetActive(true);
+
         if (mainDirectionalLight != null && !dirLightChanged)
         {
             savedDirLightState = mainDirectionalLight.enabled;
@@ -160,6 +170,9 @@ public class NoclipTrap : MonoBehaviour
                 src.UnPause();
         }
         pausedMainSources.Clear();
+
+        if (backroomLights != null)
+            backroomLights.SetActive(false);
 
         if (mainDirectionalLight != null && dirLightChanged)
         {
