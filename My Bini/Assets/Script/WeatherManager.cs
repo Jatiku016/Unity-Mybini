@@ -27,6 +27,25 @@ public class WeatherManager : MonoBehaviour
     public Material drizzleSkybox;
     public Material stormSkybox;
 
+    [Header("Weather Audio")]
+    public AudioSource drizzleRainAudio;
+    public AudioSource drizzleWindAudio;
+    public AudioSource stormRainAudio;
+    public AudioSource stormWindAudio;
+
+    [Header("Audio Volume")]
+    [Range(0f, 1f)]
+    public float drizzleRainVolume = 0.35f;
+
+    [Range(0f, 1f)]
+    public float drizzleWindVolume = 0.2f;
+
+    [Range(0f, 1f)]
+    public float stormRainVolume = 0.8f;
+
+    [Range(0f, 1f)]
+    public float stormWindVolume = 0.7f;
+
     [Header("Weather Settings")]
     public float drizzleIntensity = 100f;
     public float stormIntensity = 700f;
@@ -43,27 +62,34 @@ public class WeatherManager : MonoBehaviour
     public float transitionDuration = 3f;
 
     private float normalSunIntensity;
+
     private float currentDrizzle = 0f;
     private float currentStorm = 0f;
     private float currentFog = 0f;
+
+    private float currentDrizzleRainAudio = 0f;
+    private float currentDrizzleWindAudio = 0f;
+    private float currentStormRainAudio = 0f;
+    private float currentStormWindAudio = 0f;
 
     private Coroutine transitionRoutine;
 
     void Start()
     {
-        // Simpan intensitas cahaya normal
         if (sun != null)
             normalSunIntensity = sun.intensity;
 
-        // Persiapkan efek hujan
         PrepareRain(drizzleRain);
         PrepareRain(stormRain);
 
-        // Simpan kondisi fog awal
+        PrepareAudio(drizzleRainAudio);
+        PrepareAudio(drizzleWindAudio);
+        PrepareAudio(stormRainAudio);
+        PrepareAudio(stormWindAudio);
+
         if (useFog && RenderSettings.fog)
             currentFog = RenderSettings.fogDensity;
 
-        // Atur skybox awal
         if (normalSkybox != null)
         {
             RenderSettings.skybox = normalSkybox;
@@ -73,7 +99,6 @@ public class WeatherManager : MonoBehaviour
 
     void LateUpdate()
     {
-        // Hujan mengikuti posisi player
         if (player != null)
         {
             if (drizzleRain != null)
@@ -96,10 +121,18 @@ public class WeatherManager : MonoBehaviour
         emission.rateOverTime = 0f;
     }
 
+    void PrepareAudio(AudioSource audio)
+    {
+        if (audio == null) return;
+
+        audio.playOnAwake = false;
+        audio.loop = true;
+        audio.volume = 0f;
+    }
+
     void SetRainIntensity(
         ParticleSystem rain,
-        float intensity
-    )
+        float intensity)
     {
         if (rain == null) return;
 
@@ -107,7 +140,21 @@ public class WeatherManager : MonoBehaviour
         emission.rateOverTime = intensity;
     }
 
-    // Mengganti Skybox berdasarkan cuaca
+    void SetAudioVolume(
+        AudioSource audio,
+        float volume)
+    {
+        if (audio == null) return;
+
+        if (volume > 0f && !audio.isPlaying)
+            audio.Play();
+
+        audio.volume = volume;
+
+        if (volume <= 0f && audio.isPlaying)
+            audio.Stop();
+    }
+
     void SetSkybox(WeatherType weather)
     {
         Material targetSkybox = null;
@@ -134,16 +181,13 @@ public class WeatherManager : MonoBehaviour
         }
     }
 
-    // Dipanggil oleh WeatherZone
     public void SetWeather(WeatherType weather)
     {
         if (transitionRoutine != null)
             StopCoroutine(transitionRoutine);
 
-        // Ganti Skybox
         SetSkybox(weather);
 
-        // Mulai transisi cuaca
         transitionRoutine =
             StartCoroutine(ChangeWeather(weather));
     }
@@ -155,31 +199,51 @@ public class WeatherManager : MonoBehaviour
         float targetSun = normalSunIntensity;
         float targetFog = 0f;
 
+        float targetDrizzleRainAudio = 0f;
+        float targetDrizzleWindAudio = 0f;
+        float targetStormRainAudio = 0f;
+        float targetStormWindAudio = 0f;
+
         switch (weather)
         {
             case WeatherType.Normal:
                 break;
 
             case WeatherType.Drizzle:
+
                 targetDrizzle = drizzleIntensity;
 
                 targetSun = normalSunIntensity *
                             drizzleSunIntensity;
 
                 targetFog = drizzleFogDensity;
+
+                targetDrizzleRainAudio =
+                    drizzleRainVolume;
+
+                targetDrizzleWindAudio =
+                    drizzleWindVolume;
+
                 break;
 
             case WeatherType.Storm:
+
                 targetStorm = stormIntensity;
 
                 targetSun = normalSunIntensity *
                             stormSunIntensity;
 
                 targetFog = stormFogDensity;
+
+                targetStormRainAudio =
+                    stormRainVolume;
+
+                targetStormWindAudio =
+                    stormWindVolume;
+
                 break;
         }
 
-        // Aktifkan fog jika diperlukan
         if (useFog && weather != WeatherType.Normal)
             RenderSettings.fog = true;
 
@@ -192,6 +256,18 @@ public class WeatherManager : MonoBehaviour
 
         float startFog = currentFog;
 
+        float startDrizzleRainAudio =
+            currentDrizzleRainAudio;
+
+        float startDrizzleWindAudio =
+            currentDrizzleWindAudio;
+
+        float startStormRainAudio =
+            currentStormRainAudio;
+
+        float startStormWindAudio =
+            currentStormWindAudio;
+
         float elapsed = 0f;
 
         while (elapsed < transitionDuration)
@@ -199,47 +275,61 @@ public class WeatherManager : MonoBehaviour
             elapsed += Time.deltaTime;
 
             float t = transitionDuration > 0f
-                ? Mathf.Clamp01(elapsed / transitionDuration)
+                ? Mathf.Clamp01(
+                    elapsed / transitionDuration)
                 : 1f;
 
-            // Transisi intensitas hujan
             currentDrizzle = Mathf.Lerp(
-                startDrizzle,
-                targetDrizzle,
-                t
-            );
+                startDrizzle, targetDrizzle, t);
 
             currentStorm = Mathf.Lerp(
-                startStorm,
-                targetStorm,
-                t
-            );
+                startStorm, targetStorm, t);
 
-            // Transisi Fog
             currentFog = Mathf.Lerp(
-                startFog,
-                targetFog,
-                t
-            );
+                startFog, targetFog, t);
+
+            currentDrizzleRainAudio = Mathf.Lerp(
+                startDrizzleRainAudio,
+                targetDrizzleRainAudio, t);
+
+            currentDrizzleWindAudio = Mathf.Lerp(
+                startDrizzleWindAudio,
+                targetDrizzleWindAudio, t);
+
+            currentStormRainAudio = Mathf.Lerp(
+                startStormRainAudio,
+                targetStormRainAudio, t);
+
+            currentStormWindAudio = Mathf.Lerp(
+                startStormWindAudio,
+                targetStormWindAudio, t);
 
             SetRainIntensity(
-                drizzleRain,
-                currentDrizzle
-            );
+                drizzleRain, currentDrizzle);
 
             SetRainIntensity(
-                stormRain,
-                currentStorm
-            );
+                stormRain, currentStorm);
 
-            // Transisi cahaya matahari
+            SetAudioVolume(
+                drizzleRainAudio,
+                currentDrizzleRainAudio);
+
+            SetAudioVolume(
+                drizzleWindAudio,
+                currentDrizzleWindAudio);
+
+            SetAudioVolume(
+                stormRainAudio,
+                currentStormRainAudio);
+
+            SetAudioVolume(
+                stormWindAudio,
+                currentStormWindAudio);
+
             if (sun != null)
             {
                 sun.intensity = Mathf.Lerp(
-                    startSun,
-                    targetSun,
-                    t
-                );
+                    startSun, targetSun, t);
             }
 
             if (useFog)
@@ -248,13 +338,40 @@ public class WeatherManager : MonoBehaviour
             yield return null;
         }
 
-        // Pastikan nilai akhir tepat
         currentDrizzle = targetDrizzle;
         currentStorm = targetStorm;
         currentFog = targetFog;
 
+        currentDrizzleRainAudio =
+            targetDrizzleRainAudio;
+
+        currentDrizzleWindAudio =
+            targetDrizzleWindAudio;
+
+        currentStormRainAudio =
+            targetStormRainAudio;
+
+        currentStormWindAudio =
+            targetStormWindAudio;
+
         SetRainIntensity(drizzleRain, currentDrizzle);
         SetRainIntensity(stormRain, currentStorm);
+
+        SetAudioVolume(
+            drizzleRainAudio,
+            currentDrizzleRainAudio);
+
+        SetAudioVolume(
+            drizzleWindAudio,
+            currentDrizzleWindAudio);
+
+        SetAudioVolume(
+            stormRainAudio,
+            currentStormRainAudio);
+
+        SetAudioVolume(
+            stormWindAudio,
+            currentStormWindAudio);
 
         if (sun != null)
             sun.intensity = targetSun;
