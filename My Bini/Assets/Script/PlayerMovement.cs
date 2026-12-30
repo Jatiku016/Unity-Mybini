@@ -1,4 +1,3 @@
-
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -20,12 +19,22 @@ public class PlayerMovement : MonoBehaviour
     public float groundDistance = 0.4f;
     public LayerMask groundMask;
 
+    [Header("Animation")]
+    public Animator animator;
+
     Vector3 velocity;
     bool isGrounded;
     bool isSprinting;
+    bool isDead;
 
     void Update()
     {
+        if (isDead)
+        {
+            UpdateMovementAnimations(false, false);
+            return;
+        }
+
         // Ground Check
         isGrounded = Physics.CheckSphere(
             groundCheck.position,
@@ -38,16 +47,24 @@ public class PlayerMovement : MonoBehaviour
             velocity.y = -2f;
         }
 
-        // Sprint Check
-        isSprinting = Input.GetKey(KeyCode.LeftShift);
-        float currentSpeed = isSprinting ? sprintSpeed : speed;
-
         // Movement Input
         float x = Input.GetAxis("Horizontal");
         float z = Input.GetAxis("Vertical");
 
         Vector3 move = transform.right * x +
                        transform.forward * z;
+
+        bool isMoving = new Vector2(x, z).sqrMagnitude > 0.01f;
+
+        // Sprint Check (hanya lari kalau tombol gerak ditekan)
+        isSprinting = isMoving && Input.GetKey(KeyCode.LeftShift);
+        float currentSpeed = isSprinting ? sprintSpeed : speed;
+
+        // Update Animator
+        bool isWalking = isMoving && !isSprinting;
+        bool isRunning = isMoving && isSprinting;
+        UpdateMovementAnimations(isWalking, isRunning);
+        animator.SetBool("isGrounded", isGrounded);
 
         // Apply Movement
         controller.Move(
@@ -60,6 +77,11 @@ public class PlayerMovement : MonoBehaviour
             velocity.y = Mathf.Sqrt(
                 jumpHeight * -2f * gravity
             );
+
+            if (animator != null)
+            {
+                animator.SetTrigger("Jump");
+            }
         }
 
         // Gravity
@@ -68,9 +90,45 @@ public class PlayerMovement : MonoBehaviour
         controller.Move(velocity * Time.deltaTime);
     }
 
+    void UpdateMovementAnimations(bool isWalking, bool isRunning)
+    {
+        if (animator == null) return;
+
+        animator.SetBool("isWalking", isWalking);
+        animator.SetBool("isRunning", isRunning);
+    }
+
+    // Panggil dari script jatuh/hazard saat pemain mati
+    public void TriggerDeath()
+    {
+        if (isDead) return;
+
+        isDead = true;
+        UpdateMovementAnimations(false, false);
+
+        if (animator != null)
+        {
+            animator.ResetTrigger("Jump");
+            animator.SetTrigger("Die");
+        }
+    }
+
     // Reset Movement
     public void ResetMovement()
     {
         velocity = Vector3.zero;
+    }
+
+    // Panggil saat respawn jika karakter ingin kembali hidup
+    public void ResetDeath()
+    {
+        isDead = false;
+        velocity = Vector3.zero;
+
+        if (animator != null)
+        {
+            animator.ResetTrigger("Die");
+            animator.Play("B_Idle", 0, 0f);
+        }
     }
 }
