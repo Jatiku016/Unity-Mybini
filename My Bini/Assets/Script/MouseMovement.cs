@@ -50,6 +50,19 @@ public class MouseMovement : MonoBehaviour
     private Quaternion lastWrittenNeckLocalRot = Quaternion.identity;
     private bool hasWrittenNeck = false;
 
+    private Vector3 juicePosOffset = Vector3.zero;
+    private float juicePitchOffset = 0f;
+    private float juiceRollOffset = 0f;
+
+    public bool IsCameraLocked => isCameraLocked;
+
+    public void SetJuiceOffsets(Vector3 posOffset, float pitchOffset, float rollOffset)
+    {
+        juicePosOffset = posOffset;
+        juicePitchOffset = pitchOffset;
+        juiceRollOffset = rollOffset;
+    }
+
     void Awake()
     {
         if (cameraTransform == null)
@@ -134,16 +147,17 @@ public class MouseMovement : MonoBehaviour
         // Kiri-kanan (Yaw) di root player agar badan, bayangan & GroundCheck tetap tegak
         transform.localRotation = Quaternion.Euler(0f, YRotation, 0f);
 
-        // Pitch + Head Yaw di Main Camera
-        if (cameraTransform != null)
-        {
-            cameraTransform.localRotation = Quaternion.Euler(xRotation, headYaw, 0f);
-            UpdateCameraOffset();
-        }
+        // Pitch + Head Yaw + Juice di Main Camera
+        ApplyCameraLocalTransform();
     }
 
     void LateUpdate()
     {
+        if (!isCameraLocked && Cursor.lockState == CursorLockMode.Locked)
+        {
+            ApplyCameraLocalTransform();
+        }
+
         ApplyHeadRotation();
     }
 
@@ -219,16 +233,32 @@ public class MouseMovement : MonoBehaviour
         hasWrittenHead = true;
     }
 
+    private void ApplyCameraLocalTransform()
+    {
+        if (cameraTransform == null) return;
+
+        cameraTransform.localRotation = Quaternion.Euler(
+            xRotation + juicePitchOffset,
+            headYaw,
+            juiceRollOffset
+        );
+        UpdateCameraOffset();
+    }
+
     private void UpdateCameraOffset()
     {
         if (cameraTransform == null || !hasInitialCamPos)
             return;
 
-        if (Mathf.Abs(cameraForwardOffset) <= 0.0001f)
-            return;
+        Quaternion yawRot = Quaternion.Euler(0f, headYaw, 0f);
+        Vector3 forwardOffset = (Mathf.Abs(cameraForwardOffset) > 0.0001f)
+            ? yawRot * Vector3.forward * cameraForwardOffset
+            : Vector3.zero;
 
-        Vector3 forwardDir = Quaternion.Euler(0f, headYaw, 0f) * Vector3.forward;
-        cameraTransform.localPosition = initialCamLocalPos + forwardDir * cameraForwardOffset;
+        Vector3 activeJuicePos = isCameraLocked ? Vector3.zero : juicePosOffset;
+        Vector3 juiceHorizontal = yawRot * new Vector3(activeJuicePos.x, 0f, activeJuicePos.z);
+
+        cameraTransform.localPosition = initialCamLocalPos + forwardOffset + juiceHorizontal + Vector3.up * activeJuicePos.y;
     }
 
     // Lock kamera ke obstacle
@@ -329,16 +359,18 @@ public class MouseMovement : MonoBehaviour
         YRotation = 0f;
         headYaw = 0f;
 
+        // Reset offset juice
+        juicePosOffset = Vector3.zero;
+        juicePitchOffset = 0f;
+        juiceRollOffset = 0f;
+
         // Kembali ke arah depan player dalam kondisi tegak
         transform.localRotation = Quaternion.identity;
 
         if (cameraTransform != null)
         {
             cameraTransform.localRotation = Quaternion.identity;
-            if (hasInitialCamPos && Mathf.Abs(cameraForwardOffset) > 0.0001f)
-            {
-                cameraTransform.localPosition = initialCamLocalPos + Vector3.forward * cameraForwardOffset;
-            }
+            UpdateCameraOffset();
         }
 
         RestoreBoneRotations();

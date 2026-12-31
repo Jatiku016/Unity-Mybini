@@ -26,21 +26,31 @@ public class PlayerMovement : MonoBehaviour
     bool isGrounded;
     bool isSprinting;
     bool isDead;
+    float actualHorizontalSpeed;
+
+    public bool IsGrounded => isGrounded;
+    public bool IsSprinting => isSprinting;
+    public bool IsDead => isDead;
+    public float VerticalVelocity => velocity.y;
+    public float HorizontalSpeed => actualHorizontalSpeed;
 
     void Update()
     {
         if (isDead)
         {
+            actualHorizontalSpeed = 0f;
             UpdateMovementAnimations(false, false);
             return;
         }
 
-        // Ground Check
-        isGrounded = Physics.CheckSphere(
+        // Ground Check (CheckSphere + fallback CharacterController.isGrounded saat tidak sedang melonjak)
+        bool sphereGrounded = groundCheck != null && Physics.CheckSphere(
             groundCheck.position,
             groundDistance,
             groundMask
         );
+        bool controllerGrounded = controller != null && controller.isGrounded && velocity.y <= 0.1f;
+        isGrounded = sphereGrounded || controllerGrounded;
 
         if (isGrounded && velocity.y < 0)
         {
@@ -64,12 +74,6 @@ public class PlayerMovement : MonoBehaviour
         bool isWalking = isMoving && !isSprinting;
         bool isRunning = isMoving && isSprinting;
         UpdateMovementAnimations(isWalking, isRunning);
-        animator.SetBool("isGrounded", isGrounded);
-
-        // Apply Movement
-        controller.Move(
-            move * currentSpeed * Time.deltaTime
-        );
 
         // Jump
         if (Input.GetButtonDown("Jump") && isGrounded)
@@ -87,7 +91,29 @@ public class PlayerMovement : MonoBehaviour
         // Gravity
         velocity.y += gravity * Time.deltaTime;
 
-        controller.Move(velocity * Time.deltaTime);
+        // Gabungkan gerak horizontal + vertikal dalam SATU Move() agar velocity X/Z tidak tertimpa 0
+        Vector3 horizontalMove = move * currentSpeed;
+        Vector3 totalMove = new Vector3(horizontalMove.x, velocity.y, horizontalMove.z);
+
+        if (controller != null)
+        {
+            Vector3 posBefore = transform.position;
+            controller.Move(totalMove * Time.deltaTime);
+
+            if (Time.deltaTime > 0f)
+            {
+                Vector3 delta = transform.position - posBefore;
+                actualHorizontalSpeed = new Vector3(delta.x, 0f, delta.z).magnitude / Time.deltaTime;
+            }
+            else
+            {
+                actualHorizontalSpeed = 0f;
+            }
+        }
+        else
+        {
+            actualHorizontalSpeed = 0f;
+        }
     }
 
     void UpdateMovementAnimations(bool isWalking, bool isRunning)
@@ -104,6 +130,7 @@ public class PlayerMovement : MonoBehaviour
         if (isDead) return;
 
         isDead = true;
+        actualHorizontalSpeed = 0f;
         UpdateMovementAnimations(false, false);
 
         if (animator != null)
@@ -117,6 +144,7 @@ public class PlayerMovement : MonoBehaviour
     public void ResetMovement()
     {
         velocity = Vector3.zero;
+        actualHorizontalSpeed = 0f;
     }
 
     // Panggil saat respawn jika karakter ingin kembali hidup
@@ -124,6 +152,7 @@ public class PlayerMovement : MonoBehaviour
     {
         isDead = false;
         velocity = Vector3.zero;
+        actualHorizontalSpeed = 0f;
 
         if (animator != null)
         {

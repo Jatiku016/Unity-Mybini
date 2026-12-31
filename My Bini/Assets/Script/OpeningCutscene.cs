@@ -8,6 +8,7 @@ public class OpeningCutscene : MonoBehaviour
     [Header("Player & Camera")]
     public MonoBehaviour playerMovement;     // Drag Player Movement dari objek player
     public MouseMovement mouseMovement;      // Drag Mouse Movement dari objek player
+    public FPSCameraJuice fpsCameraJuice;    // Opsional: auto-cari jika kosong
     public Camera mainCamera;                // Drag objek Main Camera (child dari player)
 
     [Header("My Bini (Actor)")]
@@ -43,6 +44,7 @@ public class OpeningCutscene : MonoBehaviour
     private void Awake()
     {
         IsPlaying = false;
+        FindFpsCameraJuice();
     }
 
     private void OnDestroy()
@@ -58,7 +60,22 @@ public class OpeningCutscene : MonoBehaviour
             return;
         }
 
+        FindFpsCameraJuice();
         StartCoroutine(PlayOpeningSequence());
+    }
+
+    private void FindFpsCameraJuice()
+    {
+        if (fpsCameraJuice != null) return;
+
+        if (playerMovement != null)
+            fpsCameraJuice = playerMovement.GetComponent<FPSCameraJuice>();
+
+        if (fpsCameraJuice == null && mouseMovement != null)
+            fpsCameraJuice = mouseMovement.GetComponent<FPSCameraJuice>();
+
+        if (fpsCameraJuice == null)
+            fpsCameraJuice = FindAnyObjectByType<FPSCameraJuice>();
     }
 
     private IEnumerator PlayOpeningSequence()
@@ -69,9 +86,10 @@ public class OpeningCutscene : MonoBehaviour
         originalFOV = mainCamera.fieldOfView;
         originalLocalRotation = mainCamera.transform.localRotation;
 
-        // Matikan kontrol pemain & sembunyikan HUD opsional
+        // Matikan kontrol pemain, bersihkan offset juice (tanpa ganggu FOV) & sembunyikan HUD opsional
         if (playerMovement != null) playerMovement.enabled = false;
         if (mouseMovement != null) mouseMovement.enabled = false;
+        if (fpsCameraJuice != null) fpsCameraJuice.ResetJuice(false);
         SetUiActive(false);
 
         // Pastikan mulai dalam pose Idle
@@ -102,6 +120,7 @@ public class OpeningCutscene : MonoBehaviour
 
             yield return null;
         }
+        mainCamera.fieldOfView = zoomFOV;
 
         // 3. Tahan sebentar di My bini sebelum ia mulai berjalan
         float holdElapsed = 0f;
@@ -109,6 +128,7 @@ public class OpeningCutscene : MonoBehaviour
         {
             float dt = Mathf.Min(Time.deltaTime, 0.05f);
             holdElapsed += dt;
+            mainCamera.fieldOfView = zoomFOV;
             RotateCameraTowards(GetLookTarget(), dt);
             yield return null;
         }
@@ -142,6 +162,9 @@ public class OpeningCutscene : MonoBehaviour
 
         mainCamera.fieldOfView = originalFOV;
         mainCamera.transform.localRotation = originalLocalRotation;
+
+        if (fpsCameraJuice != null)
+            fpsCameraJuice.ResetJuice(true);
 
         // 6. Tampilkan UI & mulai permainan normal
         SetUiActive(true);
@@ -177,6 +200,7 @@ public class OpeningCutscene : MonoBehaviour
             while (Vector3.Distance(myBini.position, targetPos) > reachDistance)
             {
                 float dt = Mathf.Min(Time.deltaTime, 0.05f);
+                mainCamera.fieldOfView = zoomFOV;
 
                 Vector3 moveDir = targetPos - myBini.position;
                 moveDir.y = 0f;

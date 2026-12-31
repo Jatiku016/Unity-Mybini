@@ -699,7 +699,7 @@ Camera:
     height: 1
   near clip plane: 1
   far clip plane: 1000
-  field of view: 60
+  field of view: 44.5
   orthographic: 0
   orthographic size: 5
   m_Depth: -1
@@ -6668,6 +6668,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::OpeningCutscene
   playerMovement: {fileID: 1419689669}
   mouseMovement: {fileID: 1419689671}
+  fpsCameraJuice: {fileID: 1419689674}
   mainCamera: {fileID: 76181284}
   myBini: {fileID: 1056434262}
   myBiniAnimator: {fileID: 1056434263}
@@ -6689,7 +6690,11 @@ MonoBehaviour:
   cameraTrackSpeed: 5
   afterHideDelay: 0.4
   zoomOutDuration: 1
-  uiToHide: []
+  uiToHide:
+  - {fileID: 1336559998}
+  - {fileID: 1957537845}
+  - {fileID: 1019327121}
+  - {fileID: 1269291922}
 --- !u!1 &681931701
 GameObject:
   m_ObjectHideFlags: 0
@@ -15184,6 +15189,7 @@ GameObject:
   - component: {fileID: 1419689671}
   - component: {fileID: 1419689672}
   - component: {fileID: 1419689673}
+  - component: {fileID: 1419689674}
   m_Layer: 0
   m_Name: player
   m_TagString: Player
@@ -15400,6 +15406,70 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &1419689674
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1419689664}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c07e7dc7e9ecaa343b015c8aa4582b85, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FPSCameraJuice
+  playerMovement: {fileID: 1419689669}
+  mouseMovement: {fileID: 1419689671}
+  targetCamera: {fileID: 76181284}
+  enableHeadBob: 1
+  walkBobFrequency: 3
+  walkBobAmountX: 0.055
+  walkBobAmountY: 0.075
+  walkBobPitch: 0.65
+  walkBobRoll: 0.85
+  sprintBobFrequency: 6
+  sprintBobAmountX: 0.095
+  sprintBobAmountY: 0.13
+  sprintBobPitch: 1.4
+  sprintBobRoll: 1.8
+  sprintForwardPush: 0.04
+  sprintForwardLean: 0.6
+  bobSmoothSpeed: 12
+  minMoveSpeedForBob: 0.35
+  bobGroundedGrace: 0.12
+  enableIdleSway: 1
+  idleSwayFrequency: 1.4
+  idleSwayAmountX: 0.008
+  idleSwayAmountY: 0.012
+  enableFovKick: 1
+  useCameraStartFOV: 1
+  baseFOV: 60
+  walkFovBoost: 3
+  sprintFovBoost: 13
+  fovSmoothSpeed: 8
+  enableStrafeTilt: 1
+  strafeTiltAngle: 3.2
+  sprintStrafeTiltMultiplier: 1.4
+  tiltSmoothSpeed: 9
+  enableJumpAndLanding: 1
+  minAirTimeForLand: 0.12
+  minFallSpeedForDip: 2.5
+  maxFallSpeedForDip: 18
+  landingDipImpulse: 4.5
+  maxLandingDip: 0.22
+  dipStiffness: 180
+  dipDamping: 14
+  landingPitchImpulse: 65
+  jumpPitchImpulse: 45
+  landingRollImpulse: 25
+  pitchSpringStiffness: 160
+  pitchSpringDamping: 14
+  onFootstep:
+    m_PersistentCalls:
+      m_Calls: []
+  onLand:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &1423111625
 GameObject:
   m_ObjectHideFlags: 0
